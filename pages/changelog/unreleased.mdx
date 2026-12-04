@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.304"
-sourceSha: "9c340812c1aec3c9c30b3268de0e30e50134f640"
-sourceTime: "2026-12-03T12:31:37.000Z"
+sourceSha: "568db5fc2a0169123ad02862fb96c18d16c8b0c7"
+sourceTime: "2026-12-04T00:57:23.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -13,6 +13,13 @@ import { Callout } from "nextra/components";
 <Callout type="info">
 These are the current notes for the next stable release, covering changes since v1.2.304. They're updated as work is merged, so a development build may not include every change listed here. When the release ships, they become its notes.
 </Callout>
+
+## Fixed
+
+- **A late Messenger link click no longer replaces a newer one**: when a customer opens a Messenger chat from an ad or m.me link, the agent is told which link it was. A click that reached RealTimeX more than a day late, because the desktop was off and RealTimeX Link replayed it or because Meta retried the delivery, used to count as brand new: it replaced the newer link and the agent saw it for another day. RealTimeX now keeps the time Meta gives for the click. A message replayed together with its click still shows that click, a new message more than a day after a click no longer does, and a click that looks a little ahead of this computer's clock is no longer dropped.
+- **Zalo Personal no longer tells the agent a caption wasn't sent when it may have been**: when a file's caption goes out as its own message and Zalo doesn't answer in time, the agent now hears that the caption is unconfirmed and to check the chat before sending only the caption again, instead of "not sent", which could post it twice. A message Zalo posts very late after a send that timed out is also still recognised as the channel's own, so it never reaches the agent as if you had written it.
+- **An agent whose turn ends with an error now needs you**: it appears in Needs attention as, for example, "Claude Code: the last turn failed", above what it was working on, and your phone gets one notification naming the agent. Before, a turn that ended with an error looked like a finished turn and nothing told you. This works for Claude Code, Qwen Code, Grok CLI, GitHub Copilot and Antigravity CLI. Codex CLI, Gemini CLI, Cursor Agent, Devin CLI and RealtimeX Agent don't report these errors yet, so an error there still shows only in the chat.
+- **Google sign-in identifies the browser accurately**: RealTimeX Browser now includes its actual Electron version on Google authentication requests while retaining the existing identity for other sites. Saved profiles and Take over behavior are unchanged.
 
 ## Changed
 
