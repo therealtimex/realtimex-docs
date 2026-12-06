@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.304"
-sourceSha: "91d8b5652307630533bf8177b7136d587a1c3d73"
-sourceTime: "2026-12-05T17:36:36.000Z"
+sourceSha: "ccad300f6ff6b033e852f602e7506230c54a67fe"
+sourceTime: "2026-12-06T08:10:59.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -16,6 +16,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **Claude Code terminals can resume automatic messages after finishing a prompt entered while busy**: an accepted prompt folded into an existing turn could leave the terminal paused after Claude finished. Its own completion now lets the readiness checks confirm that the terminal is free. RealTimeX also checks again when a message is blocked or the terminal reconnects, and every 15 seconds while messages wait, so delivery can recover when a readiness notification is missed. A check only resumes delivery when fresh evidence confirms the terminal is ready; waiting longer never forces a message through.
 - **A RealtimeX Agent turn that ends with an error no longer leaves the chat waiting**: when the agent's request failed, for example because the server answered with an error, the chat kept showing the turn as running and messages you sent after it were never delivered. The chat now shows the error as the agent's reply, the turn counts as failed in Needs attention, and your next messages go through. Nothing is sent again by itself on RealTimeX Cloud; with a Local model the error shows once the agent has stopped retrying. The RealtimeX Agent is now version 1.0.0, which records in its session file when a turn is fully over.
 - **Long RealtimeX Agent sessions on a RealTimeX Local model keep answering in full**: once a session filled its context window, every answer was cut to a few hundred tokens and then dropped from the conversation, because the agent could not shorten its history at 16k or 32k. It now summarises the older part of the conversation in time, so later answers are complete. The model picker also shows the context the agent really uses: 16k is its lowest choice and its default, or the model's own limit when that is smaller.
 - **Team rounds continue across restarts**: saved handoffs and verdicts survive app updates and restarts. Agents automatically restore provable missing records or coordinate a replacement round without asking you to relay finished work.
@@ -29,6 +30,11 @@ These are the current notes for the next stable release, covering changes since 
 - **An agent whose turn ends with an error now needs you**: it appears in Needs attention as, for example, "Claude Code: the last turn failed", above what it was working on, and your phone gets one notification naming the agent. Before, a turn that ended with an error looked like a finished turn and nothing told you. This works for Claude Code, Qwen Code, Grok CLI, GitHub Copilot, Antigravity CLI and RealtimeX Agent. Codex CLI, Gemini CLI, Cursor Agent and Devin CLI don't report these errors yet, so an error there still shows only in the chat.
 - **Google sign-in identifies the browser accurately**: RealTimeX Browser now includes its actual Electron version on Google authentication requests while retaining the existing identity for other sites. Saved profiles and Take over behavior are unchanged.
 - **One terminal per chat after RealTimeX restarts**: when a customer wrote to a chat-linked thread while RealTimeX was restarting, the message could start a second terminal that took the chat without its earlier conversation, while the terminal being brought back sat idle beside it. A message now waits up to a minute for the chat's own terminal to come back, then goes to it and is answered once, with the conversation it had. Only if that terminal can't be brought back does the chat get one fresh terminal. The message box and "Chat linked" now follow the terminal that answers the chat, and a terminal you pick from the message box's menu stays picked instead of snapping back to an older one.
+
+## Added
+
+- **Agents can install and update the Marketplace plugins you own**: from a RealTimeX terminal, an agent runs `realtimex-pp-cli install-marketplace-plugin` with the plugin's Marketplace ID or name to install a plugin you bought, or with `--update --wait` to update it to its latest release, with the account you're signed in to in the desktop app. It uses the same checks, receipts and workspace redeploy as Marketplace in Settings, and the System Log records each install with its request ID. Purchases stay in the app, and the agent never sees your account sign-in. `list-marketplace-plugins --owned` shows what you own, what's installed and which updates are available.
+- **Agents can start Codex or Claude Code with a chosen reasoning effort**: `realtimex-pp-cli open-terminal-session` takes `--effort` together with `--model-id`, for that session only; your agent's saved settings and defaults don't change, and resuming the session keeps the effort. `list-terminal-agents` lists the efforts each model supports, and `list-terminal-sessions` shows the effort a session was started with. A value the model doesn't support, or one the installed CLI can't apply, is refused before any session starts, with the reason and, for a value the model doesn't list, the values it does. Without `--effort`, launches work as before. Setting an effort replaces, for that session, the other runtime options saved for the agent. Agents get it with `@realtimex/pp-cli` 2.0.99 or later.
 
 ## Changed
 
