@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.304"
-sourceSha: "ccad300f6ff6b033e852f602e7506230c54a67fe"
-sourceTime: "2026-12-06T08:10:59.000Z"
+sourceSha: "f5285a2cda3df91eca046295533e9a01293e1299"
+sourceTime: "2026-12-06T21:03:36.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -16,6 +16,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **Queued terminal messages resume when the chat misses a completed turn**: the chat could keep showing Stop and a working animation after the terminal had finished, leaving later messages queued until you clicked Stop. RealTimeX now checks the terminal's completion evidence and advances the queue automatically when it is safe. Running turns, drafts, approvals, and background work remain protected.
 - **Claude Code terminals can resume automatic messages after finishing a prompt entered while busy**: an accepted prompt folded into an existing turn could leave the terminal paused after Claude finished. Its own completion now lets the readiness checks confirm that the terminal is free. RealTimeX also checks again when a message is blocked or the terminal reconnects, and every 15 seconds while messages wait, so delivery can recover when a readiness notification is missed. A check only resumes delivery when fresh evidence confirms the terminal is ready; waiting longer never forces a message through.
 - **A RealtimeX Agent turn that ends with an error no longer leaves the chat waiting**: when the agent's request failed, for example because the server answered with an error, the chat kept showing the turn as running and messages you sent after it were never delivered. The chat now shows the error as the agent's reply, the turn counts as failed in Needs attention, and your next messages go through. Nothing is sent again by itself on RealTimeX Cloud; with a Local model the error shows once the agent has stopped retrying. The RealtimeX Agent is now version 1.0.0, which records in its session file when a turn is fully over.
 - **Long RealtimeX Agent sessions on a RealTimeX Local model keep answering in full**: once a session filled its context window, every answer was cut to a few hundred tokens and then dropped from the conversation, because the agent could not shorten its history at 16k or 32k. It now summarises the older part of the conversation in time, so later answers are complete. The model picker also shows the context the agent really uses: 16k is its lowest choice and its default, or the model's own limit when that is smaller.
