@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.341"
-sourceSha: "0744b296fa1c4cfb2c8fb0a88f026835e204d785"
-sourceTime: "2026-12-10T10:05:51.000Z"
+sourceSha: "836c764a2a645fee6a2a717b6442986ba780f7c5"
+sourceTime: "2026-12-11T02:05:57.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -14,4 +14,10 @@ import { Callout } from "nextra/components";
 These are the current notes for the next stable release, covering changes since v1.2.341. They're updated as work is merged, so a development build may not include every change listed here. When the release ships, they become its notes.
 </Callout>
 
-No changes are listed yet.
+## Fixed
+
+- **A Zalo group message RealTimeX was taking when it crashed is now saved, not just reported**: the restart could wrongly decide it had already seen everything new in that group (often a group that had been quiet for a while) and skip reading its history, so the message was reported as lost even though Zalo still had it. RealTimeX now reads the group's history whenever the crashed message is not among what it already got, so the message is saved in the chat and the agent is told what it missed. It still uses the same limited number of history reads.
+
+## Added
+
+- **An agent can show you what it just made**: when an agent creates or changes a workspace, thread, project, loop, settings section or plugin, it can ask RealTimeX to show it. If you're watching that agent's thread and not typing, reading back or in a dialog, RealTimeX opens the item, highlights where it lives for 3 seconds and shows a card with a way back to the chat. Otherwise a notice at the top right says it's ready, with Open; nothing moves, a notice never appears over a dialog, and its 15 seconds only count while you're in the window. The app switches by itself at most once a minute, and never raises its window. Each request also adds an Activity item, which doesn't count as unread and sends no push; on the phone, tapping it does what it does today. Plugins can declare their own kinds of item to show, as the Loops plugin does for loops. Agents use `POST /cli/open-in-app`, which tells them whether the item was opened or noticed, so they can say what you actually see.
