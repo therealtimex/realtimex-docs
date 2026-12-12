@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-11-26",
+  "updatedAt": "2026-12-11",
   "runtimeOptions": {
     "claude.effort.fable5-opus48-opus47": {
       "id": "effort",
@@ -343,20 +343,54 @@
         "flag": "-c",
         "template": "model_reasoning_effort=\"${value}\""
       }
+    },
+    "codex.reasoning.gpt63-astra": {
+      "id": "reasoning_effort",
+      "label": "Reasoning",
+      "category": "reasoning",
+      "type": "select",
+      "default": "low",
+      "values": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "launch": {
+        "kind": "flag-value",
+        "flag": "-c",
+        "template": "model_reasoning_effort=\"${value}\""
+      }
     }
   },
   "agents": {
     "codex-cli": {
       "models": [
         {
-          "id": "gpt-6.2-astra",
-          "label": "GPT-6.2 Astra",
-          "description": "OpenAI's most capable model for the hardest coding and professional work. Frontier reasoning, computer use, and judgment; supports ultra reasoning for automatic task delegation. 272k token context in Codex (up to 872k). Available on Plus, Pro, Enterprise, and Edu plans.",
+          "id": "gpt-6.3-astra",
+          "label": "GPT-6.3 Astra",
+          "description": "OpenAI's flagship model for demanding coding, visual design, and professional work. Supports reasoning effort settings and ultra mode for automatic task delegation. 272k token context in Codex (up to 872k). Requires Codex CLI 0.177.1 or later when signed in with ChatGPT.",
           "badges": [
             "recommended",
             "272k context"
           ],
           "default": true,
+          "metadata": {
+            "contextWindow": "272k"
+          },
+          "runtimeOptionRefs": [
+            "codex.reasoning.gpt63-astra"
+          ]
+        },
+        {
+          "id": "gpt-6.2-astra",
+          "label": "GPT-6.2 Astra",
+          "description": "Previous-generation Astra model for complex coding and professional work. Supports ultra reasoning for automatic task delegation. 272k token context in Codex (up to 872k).",
+          "badges": [
+            "272k context"
+          ],
           "metadata": {
             "contextWindow": "272k"
           },
