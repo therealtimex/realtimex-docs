@@ -1,6 +1,6 @@
 ---
 title: Agent Authentication
-description: Store provider API keys that RealTimeX injects into launched agent runtimes such as Claude Code, Codex CLI, Gemini CLI, Qwen, OpenCode, and Ambient Agent.
+description: Store provider API keys that RealTimeX injects into launched agent runtimes such as Claude Code, Codex CLI, Gemini CLI, Qwen and OpenCode.
 ---
 
 # Agent Authentication
@@ -21,7 +21,6 @@ This page is mainly relevant for ACP-backed or CLI-backed agent runtimes such as
 - `Grok CLI`
 - `Qwen CLI`
 - `OpenCode`
-- `RealTimeX Ambient Agent`
 
 If the runtime expects a provider API key, this page lets you store that key in RealTimeX so the runtime can receive it automatically at launch.
 
@@ -50,7 +49,6 @@ The current UI supports these provider profiles:
 - `Grok CLI`: `XAI_API_KEY`
 - `OpenCode`: `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`
 - `Qwen CLI`: `QWEN_API_KEY`, `DASHSCOPE_API_KEY`, plus multiple OpenAI-compatible profiles and selected Anthropic, Gemini, and RealTimeX AI keys
-- `RealTimeX Ambient Agent`: the same broader provider set exposed for `Qwen CLI`
 
 The exact dropdown options come from the current product build. If RealTimeX adds more runtime providers later, this page may show more choices than this guide lists.
 
@@ -114,13 +112,9 @@ If the runtime exists but immediately reports missing provider auth, add or upda
 
 Store `XAI_API_KEY` under the `Grok CLI` profile, or authenticate Grok outside the app if that is the path your deployment prefers.
 
-### Ambient Agent needs a provider key
-
-If your ambient runtime path depends on a provider-backed agent configuration, store the matching profile in `Agent Authentication` instead of assuming [Credentials](/credentials) will be used.
-
 ### Qwen or compatible runtime needs a different provider backend
 
-The current UI supports broader profile mappings for `Qwen CLI` and `RealTimeX Ambient Agent`, so make sure you choose the correct provider slot instead of pasting a key into the wrong profile.
+The current UI supports broader profile mappings for `Qwen CLI`, so make sure you choose the correct provider slot instead of pasting a key into the wrong profile.
 
 ## Troubleshooting
 

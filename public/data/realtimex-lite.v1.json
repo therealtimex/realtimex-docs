@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-07-09T08:23:58.682Z",
-  "updatedAt": "2026-07-09",
+  "generatedAt": "2026-12-17T04:57:19.167Z",
+  "updatedAt": "2026-12-17",
   "title": "RealTimeX Lite",
   "audience": "Ambient Agent and other RealTimeX control agents",
   "generatedBy": {
@@ -370,7 +370,7 @@
     {
       "id": "agent-authentication",
       "title": "Agent Authentication",
-      "description": "Store provider API keys that RealTimeX injects into launched agent runtimes such as Claude Code, Codex CLI, Gemini CLI, Qwen, OpenCode, and Ambient Agent.",
+      "description": "Store provider API keys that RealTimeX injects into launched agent runtimes such as Claude Code, Codex CLI, Gemini CLI, Qwen and OpenCode.",
       "sitePath": "/agent-authentication",
       "docsUrl": "https://docs.realtimex.ai/agent-authentication/"
     },
