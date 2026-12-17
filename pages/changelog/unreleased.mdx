@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.381"
-sourceSha: "703698e2cd5d58c2109f124cc62c10d78ad28697"
-sourceTime: "2026-12-17T10:24:47.000Z"
+sourceSha: "5f57570795440f7b59f9321d16bb9ed773dc75c3"
+sourceTime: "2026-12-17T18:09:54.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -14,4 +14,14 @@ import { Callout } from "nextra/components";
 These are the current notes for the next stable release, covering changes since v1.2.381. They're updated as work is merged, so a development build may not include every change listed here. When the release ships, they become its notes.
 </Callout>
 
-No changes are listed yet.
+## Fixed
+
+- **Opening the Terminal launcher no longer makes the app wait**: with recent terminals in several workspaces, the launcher could hang on "Loading threads…" and the rest of the app waited with it, because every recent terminal kept a connection to the app's server open. Recent terminals no longer do that. The launcher now shows your 5 most recent terminals, with **Show more** for the rest, they keep their place while it is open, and a terminal that has ended now says **Not running** instead of "Working".
+
+## Added
+
+- **Agents can set up a project and its team, or start a loop, from any chat, and ask you only when approval is needed**: an agent can propose a new project in a folder with a team template and the agent for each role, and optionally its first loop. A card in the chat shows exactly what would be set up and what it would use from your plan; nothing is created until you confirm it there, and you can decline it instead. A loop on a project you already have starts at once while extras for loops are off, because it can only use a loop your plan includes: you see a notice with Open loop and End loop. With extras on, when an agent has already started 3 loops from that chat in the last hour, or when it runs on its own (a heartbeat), you get a card that says why. The card waits in Needs attention until it's settled, and Activity records the outcome. On your phone it shows read-only with Later; you confirm or decline it at your desk.
+
+## Changed
+
+- **A speech model you delete stays deleted**: recording, dictation and voice chat no longer download a deleted model again on their own, even after a restart. They say which model was deleted and where to download it again: Meeting Minutes settings → Transcription for recording, Speech to Text settings for dictation and voice chat.
