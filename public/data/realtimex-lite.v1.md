@@ -2,8 +2,8 @@
 
 # RealTimeX Lite
 
-- Generated: 2026-07-09T08:23:58.682Z
-- Updated: 2026-07-09
+- Generated: 2026-12-17T04:57:19.167Z
+- Updated: 2026-12-17
 - Schema Version: 1
 
 ## How To Use This Guide
@@ -250,7 +250,7 @@ Rule: If the request is about long-lived follow-up rather than scheduler configu
 - [Ambient Agent](https://docs.realtimex.ai/ambient-agent/): Schedule background agent runs, manage HEARTBEAT.md, and track ambient goals in RealTimeX.
 - [Goals & Ambient Dashboard](https://docs.realtimex.ai/goals/): Track durable cross-workspace goals, promote chats and terminal sessions, and manage ambient monitoring in RealTimeX.
 - [Agentic CLIs](https://docs.realtimex.ai/agentic-clis/): Register external CLI tools, probe their readiness, and expose them to RealTimeX agents safely.
-- [Agent Authentication](https://docs.realtimex.ai/agent-authentication/): Store provider API keys that RealTimeX injects into launched agent runtimes such as Claude Code, Codex CLI, Gemini CLI, Qwen, OpenCode, and Ambient Agent.
+- [Agent Authentication](https://docs.realtimex.ai/agent-authentication/): Store provider API keys that RealTimeX injects into launched agent runtimes such as Claude Code, Codex CLI, Gemini CLI, Qwen and OpenCode.
 - [Plugins](https://docs.realtimex.ai/plugins/): Learn how RealTimeX plugins work, which ones ship built in, and how to install and manage them as an end user.
 - [Built-In Plugins](https://docs.realtimex.ai/plugins/built-in-plugins/): Review the plugins that ship with RealTimeX and understand which ones are enabled by default.
 - [Install & Manage Plugins](https://docs.realtimex.ai/plugins/manage-plugins/): Install new plugins, enable built-in plugins, and manage the lifecycle of plugins in RealTimeX.
