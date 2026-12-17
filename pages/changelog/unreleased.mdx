@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.381"
-sourceSha: "5f57570795440f7b59f9321d16bb9ed773dc75c3"
-sourceTime: "2026-12-17T18:09:54.000Z"
+sourceSha: "9886bba35629c2d6fc0c5efb425195424df451dc"
+sourceTime: "2026-12-17T19:51:17.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -16,6 +16,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **You can type a Mac's password when you control it remotely** (realtimex-link issue #18): on a Mac that asks for a password, you could see and control the login window and the lock screen, but the password didn't go in and the view got stuck while you typed. Now you can sign in after a restart and unlock the screen from another computer, and keys arrive in the order you typed them. A short delay in Tailscale's answer also no longer ends the remote view. The Mac needs RealTimeX Link 0.8.2, which comes with this version.
 - **Opening the Terminal launcher no longer makes the app wait**: with recent terminals in several workspaces, the launcher could hang on "Loading threads…" and the rest of the app waited with it, because every recent terminal kept a connection to the app's server open. Recent terminals no longer do that. The launcher now shows your 5 most recent terminals, with **Show more** for the rest, they keep their place while it is open, and a terminal that has ended now says **Not running** instead of "Working".
 
 ## Added
