@@ -1,25 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-21",
   "runtimeOptions": {
-    "claude.effort.fable5-opus48-opus47": {
-      "id": "effort",
-      "label": "Effort",
-      "category": "reasoning",
-      "type": "select",
-      "default": "xhigh",
-      "values": [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max"
-      ],
-      "launch": {
-        "kind": "flag-value",
-        "flag": "--effort"
-      }
-    },
     "claude.effort.fable52": {
       "id": "effort",
       "label": "Effort",
@@ -74,24 +56,6 @@
         "flag": "--effort"
       }
     },
-    "claude.effort.opus47": {
-      "id": "effort",
-      "label": "Effort",
-      "category": "reasoning",
-      "type": "select",
-      "default": "xhigh",
-      "values": [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max"
-      ],
-      "launch": {
-        "kind": "flag-value",
-        "flag": "--effort"
-      }
-    },
     "claude.effort.sonnet5": {
       "id": "effort",
       "label": "Effort",
@@ -103,23 +67,6 @@
         "medium",
         "high",
         "xhigh",
-        "max"
-      ],
-      "launch": {
-        "kind": "flag-value",
-        "flag": "--effort"
-      }
-    },
-    "claude.effort.opus46-sonnet46": {
-      "id": "effort",
-      "label": "Effort",
-      "category": "reasoning",
-      "type": "select",
-      "default": "high",
-      "values": [
-        "low",
-        "medium",
-        "high",
         "max"
       ],
       "launch": {
@@ -139,26 +86,6 @@
         "medium",
         "high",
         "xhigh"
-      ],
-      "launch": {
-        "kind": "flag-value",
-        "flag": "-c",
-        "template": "model_reasoning_effort=\"${value}\""
-      }
-    },
-    "codex.reasoning.gpt62-astra": {
-      "id": "reasoning_effort",
-      "label": "Reasoning",
-      "category": "reasoning",
-      "type": "select",
-      "default": "low",
-      "values": [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max",
-        "ultra"
       ],
       "launch": {
         "kind": "flag-value",
@@ -186,131 +113,12 @@
         "template": "model_reasoning_effort=\"${value}\""
       }
     },
-    "codex.reasoning.gpt6-astra": {
-      "id": "reasoning_effort",
-      "label": "Reasoning",
-      "category": "reasoning",
-      "type": "select",
-      "default": "low",
-      "values": [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max",
-        "ultra"
-      ],
-      "launch": {
-        "kind": "flag-value",
-        "flag": "-c",
-        "template": "model_reasoning_effort=\"${value}\""
-      }
-    },
-    "codex.reasoning.gpt56-sol": {
-      "id": "reasoning_effort",
-      "label": "Reasoning",
-      "category": "reasoning",
-      "type": "select",
-      "default": "low",
-      "values": [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max",
-        "ultra"
-      ],
-      "launch": {
-        "kind": "flag-value",
-        "flag": "-c",
-        "template": "model_reasoning_effort=\"${value}\""
-      }
-    },
-    "codex.reasoning.gpt56-terra": {
-      "id": "reasoning_effort",
-      "label": "Reasoning",
-      "category": "reasoning",
-      "type": "select",
-      "default": "medium",
-      "values": [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max",
-        "ultra"
-      ],
-      "launch": {
-        "kind": "flag-value",
-        "flag": "-c",
-        "template": "model_reasoning_effort=\"${value}\""
-      }
-    },
-    "codex.reasoning.gpt56-luna": {
-      "id": "reasoning_effort",
-      "label": "Reasoning",
-      "category": "reasoning",
-      "type": "select",
-      "default": "medium",
-      "values": [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max"
-      ],
-      "launch": {
-        "kind": "flag-value",
-        "flag": "-c",
-        "template": "model_reasoning_effort=\"${value}\""
-      }
-    },
-    "codex.reasoning.gpt61-sol": {
-      "id": "reasoning_effort",
-      "label": "Reasoning",
-      "category": "reasoning",
-      "type": "select",
-      "default": "low",
-      "values": [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max",
-        "ultra"
-      ],
-      "launch": {
-        "kind": "flag-value",
-        "flag": "-c",
-        "template": "model_reasoning_effort=\"${value}\""
-      }
-    },
     "codex.reasoning.gpt61-terra": {
       "id": "reasoning_effort",
       "label": "Reasoning",
       "category": "reasoning",
       "type": "select",
       "default": "low",
-      "values": [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max",
-        "ultra"
-      ],
-      "launch": {
-        "kind": "flag-value",
-        "flag": "-c",
-        "template": "model_reasoning_effort=\"${value}\""
-      }
-    },
-    "codex.reasoning.gpt6-sol": {
-      "id": "reasoning_effort",
-      "label": "Reasoning",
-      "category": "reasoning",
-      "type": "select",
-      "default": "medium",
       "values": [
         "low",
         "medium",
@@ -385,20 +193,6 @@
           ]
         },
         {
-          "id": "gpt-6.2-astra",
-          "label": "GPT-6.2 Astra",
-          "description": "Previous-generation Astra model for complex coding and professional work. Supports ultra reasoning for automatic task delegation. 272k token context in Codex (up to 872k).",
-          "badges": [
-            "272k context"
-          ],
-          "metadata": {
-            "contextWindow": "272k"
-          },
-          "runtimeOptionRefs": [
-            "codex.reasoning.gpt62-astra"
-          ]
-        },
-        {
           "id": "gpt-6.2-sol",
           "label": "GPT-6.2 Sol",
           "description": "Fast, versatile go-to model for coding and everyday work at a lower cost than Astra. Supports reasoning effort settings and ultra mode for automatic task delegation. 500k token context in Codex (up to 872k).",
@@ -411,35 +205,6 @@
           },
           "runtimeOptionRefs": [
             "codex.reasoning.gpt62-sol"
-          ]
-        },
-        {
-          "id": "gpt-6-astra",
-          "label": "GPT-6 Astra",
-          "description": "Previous-generation Astra model for complex coding, apps, and research, combining advanced reasoning, computer use, and stronger judgment. Supports ultra reasoning for automatic task delegation. 272k token context in Codex (up to 872k), 1.05M via the API.",
-          "badges": [
-            "272k context"
-          ],
-          "metadata": {
-            "contextWindow": "272k"
-          },
-          "runtimeOptionRefs": [
-            "codex.reasoning.gpt6-astra"
-          ]
-        },
-        {
-          "id": "gpt-6.1-sol",
-          "label": "GPT-6.1 Sol",
-          "description": "Near-Astra performance for complex coding, computer use, and professional work at a lower cost than Astra. Supports reasoning effort settings and ultra mode for automatic task delegation.",
-          "badges": [
-            "powerful",
-            "500k context"
-          ],
-          "metadata": {
-            "contextWindow": "500k"
-          },
-          "runtimeOptionRefs": [
-            "codex.reasoning.gpt61-sol"
           ]
         },
         {
@@ -458,21 +223,6 @@
           ]
         },
         {
-          "id": "gpt-6-sol",
-          "label": "GPT-6 Sol",
-          "description": "GPT-6 model for complex coding, research, and professional work. Supports reasoning effort settings.",
-          "badges": [
-            "powerful",
-            "272k context"
-          ],
-          "metadata": {
-            "contextWindow": "272k"
-          },
-          "runtimeOptionRefs": [
-            "codex.reasoning.gpt6-sol"
-          ]
-        },
-        {
           "id": "gpt-6-luna",
           "label": "GPT-6 Luna",
           "description": "Fast, cost-efficient GPT-6 model for lighter coding tasks and high-volume work. Supports reasoning effort settings.",
@@ -486,98 +236,6 @@
           "runtimeOptionRefs": [
             "codex.reasoning.gpt6-luna"
           ]
-        },
-        {
-          "id": "gpt-5.6-sol",
-          "label": "GPT-5.6 Sol",
-          "description": "Most capable GPT-5.6 model for complex coding, computer use, research, and cybersecurity. Reliable agentic workhorse for everyday tasks; supports ultra reasoning for automatic task delegation. 272k token context in Codex (up to 872k).",
-          "badges": [
-            "powerful",
-            "272k context"
-          ],
-          "metadata": {
-            "contextWindow": "272k"
-          },
-          "runtimeOptionRefs": [
-            "codex.reasoning.gpt56-sol"
-          ]
-        },
-        {
-          "id": "gpt-5.6-terra",
-          "label": "GPT-5.6 Terra",
-          "description": "Balanced GPT-5.6 model for everyday agentic coding and professional work. Strong default choice when you want newer GPT-5.6 capability with a more efficient profile than Sol. 272k token context in Codex (up to 872k).",
-          "badges": [
-            "balanced",
-            "272k context"
-          ],
-          "metadata": {
-            "contextWindow": "272k"
-          },
-          "runtimeOptionRefs": [
-            "codex.reasoning.gpt56-terra"
-          ]
-        },
-        {
-          "id": "gpt-5.6-luna",
-          "label": "GPT-5.6 Luna",
-          "description": "Fast and affordable GPT-5.6 model for lighter agentic coding, high-volume tasks, and quick iteration. 272k token context in Codex (up to 872k).",
-          "badges": [
-            "fast",
-            "272k context"
-          ],
-          "metadata": {
-            "contextWindow": "272k"
-          },
-          "runtimeOptionRefs": [
-            "codex.reasoning.gpt56-luna"
-          ]
-        },
-        {
-          "id": "gpt-5.5",
-          "label": "GPT-5.5",
-          "description": "Previous frontier model for complex coding, computer use, knowledge work, and multi-step agentic workflows. Delivers better results with fewer tokens than GPT-5.4.",
-          "badges": [
-            "legacy"
-          ],
-          "runtimeOptionRefs": [
-            "codex.reasoning.standard"
-          ]
-        },
-        {
-          "id": "gpt-5.4",
-          "label": "GPT-5.4",
-          "description": "Frontier model for professional work with state-of-the-art coding, computer use, and tool search. Incorporates GPT-5.3-Codex's industry-leading coding capabilities. 1M token context.",
-          "badges": [
-            "1M context"
-          ],
-          "metadata": {
-            "contextWindow": "1M"
-          },
-          "runtimeOptionRefs": [
-            "codex.reasoning.standard"
-          ]
-        },
-        {
-          "id": "gpt-5.4-mini",
-          "label": "GPT-5.4 Mini",
-          "description": "Fast, cost-efficient model for lighter coding tasks and subagents. More than 2× faster than GPT-5.4 while improving on coding, reasoning, and image understanding.",
-          "badges": [
-            "fast"
-          ],
-          "runtimeOptionRefs": [
-            "codex.reasoning.standard"
-          ],
-          "runtimeOptionOverrides": {
-            "reasoning_effort": {
-              "default": "low",
-              "values": [
-                "minimal",
-                "low",
-                "medium",
-                "high"
-              ]
-            }
-          }
         },
         {
           "id": "gpt-5.3-codex-spark",
@@ -673,37 +331,9 @@
           ]
         },
         {
-          "id": "claude-fable-5-1",
-          "label": "Claude Fable 5.1",
-          "description": "Previous-generation Fable, superseded by Fable 5.2. Frontier reasoning and long-horizon agentic work in the tier above Opus. Thinking is always on; effort ranges from low to max. 1M token context.",
-          "badges": [
-            "powerful"
-          ],
-          "metadata": {
-            "contextWindow": "1M"
-          },
-          "runtimeOptionRefs": [
-            "claude.effort.fable5-opus48-opus47"
-          ]
-        },
-        {
-          "id": "claude-fable-5",
-          "label": "Claude Fable 5",
-          "description": "Previous-generation Fable. Frontier reasoning and long-horizon agentic work in the tier above Opus, superseded by Fable 5.1. 1M token context.",
-          "badges": [
-            "powerful"
-          ],
-          "metadata": {
-            "contextWindow": "1M"
-          },
-          "runtimeOptionRefs": [
-            "claude.effort.fable5-opus48-opus47"
-          ]
-        },
-        {
-          "id": "claude-opus-5-5",
-          "label": "Claude Opus 5.5",
-          "description": "Anthropic's most capable generally available model, succeeding Opus 5. Matches Fable 5.1 on most agentic coding work at a fraction of the cost — roughly 40% cheaper and 30%+ faster than Opus 5, with default effort outperforming Opus 5 at max effort on many benchmarks. Strong for codebase-wide migrations, financial analysis, and complex reasoning. 1M token context.",
+          "id": "claude-opus-5-6",
+          "label": "Claude Opus 5.6",
+          "description": "Anthropic's most capable generally available model, succeeding Opus 5.5. Best for long-horizon agentic coding, codebase-wide changes, complex reasoning, and demanding knowledge work. Adaptive thinking with medium default effort; effort ranges from low to max. 1M token context.",
           "badges": [
             "recommended"
           ],
@@ -716,37 +346,9 @@
           ]
         },
         {
-          "id": "claude-opus-5",
-          "label": "Claude Opus 5",
-          "description": "Previous-generation Opus, superseded by Opus 5.5. State-of-the-art long-horizon agentic execution, complex reasoning, and knowledge work. 1M token context.",
-          "badges": [
-            "powerful"
-          ],
-          "metadata": {
-            "contextWindow": "1M"
-          },
-          "runtimeOptionRefs": [
-            "claude.effort.fable5-opus48-opus47"
-          ]
-        },
-        {
-          "id": "claude-opus-4-8",
-          "label": "Claude Opus 4.8",
-          "description": "Previous-generation Opus. State-of-the-art long-horizon agentic execution, knowledge work, and memory; clearer, warmer writing. Same request surface as Opus 4.7. 1M token context.",
-          "badges": [
-            "powerful"
-          ],
-          "metadata": {
-            "contextWindow": "1M"
-          },
-          "runtimeOptionRefs": [
-            "claude.effort.fable5-opus48-opus47"
-          ]
-        },
-        {
-          "id": "claude-sonnet-5-5",
-          "label": "Claude Sonnet 5.5",
-          "description": "Anthropic's latest Sonnet — the best combination of speed and intelligence in the Claude lineup. Clear upgrade over Sonnet 5: roughly 30%+ faster and up to 30% lower cost for most work. Strong for everyday coding, agentic tasks, and knowledge work with adaptive thinking and high default effort. 1M token context.",
+          "id": "claude-sonnet-5-6",
+          "label": "Claude Sonnet 5.6",
+          "description": "Anthropic's latest Sonnet, succeeding Sonnet 5.5 — the best combination of speed and intelligence in the Claude lineup. Strong for everyday coding, agentic tasks, and knowledge work with adaptive thinking and high default effort. 1M token context.",
           "badges": [
             "balanced",
             "fast"
@@ -756,48 +358,6 @@
           },
           "runtimeOptionRefs": [
             "claude.effort.sonnet5"
-          ]
-        },
-        {
-          "id": "claude-sonnet-5",
-          "label": "Claude Sonnet 5",
-          "description": "Previous-generation Sonnet, superseded by Sonnet 5.5. Fast, cost-efficient choice for everyday coding, agentic tasks, and knowledge work. Supports adaptive thinking with high default effort and xhigh/max for harder workloads. 1M token context.",
-          "badges": [
-            "balanced"
-          ],
-          "metadata": {
-            "contextWindow": "1M"
-          },
-          "runtimeOptionRefs": [
-            "claude.effort.sonnet5"
-          ]
-        },
-        {
-          "id": "claude-opus-4-7",
-          "label": "Claude Opus 4.7",
-          "description": "Previous-generation Opus. Highly autonomous; strong on long-horizon agentic work, complex reasoning, vision, and memory. 1M token context.",
-          "badges": [
-            "powerful"
-          ],
-          "metadata": {
-            "contextWindow": "1M"
-          },
-          "runtimeOptionRefs": [
-            "claude.effort.opus47"
-          ]
-        },
-        {
-          "id": "claude-sonnet-4-6",
-          "label": "Claude Sonnet 4.6",
-          "description": "Balanced intelligence and speed. Supports adaptive thinking for deeper reasoning. 1M token context. Recommended for most everyday workflows.",
-          "badges": [
-            "balanced"
-          ],
-          "metadata": {
-            "contextWindow": "1M"
-          },
-          "runtimeOptionRefs": [
-            "claude.effort.opus46-sonnet46"
           ]
         },
         {
@@ -813,17 +373,6 @@
           "runtimeOptionRefs": [
             "claude.effort.haiku55"
           ]
-        },
-        {
-          "id": "claude-haiku-4-5",
-          "label": "Claude Haiku 4.5",
-          "description": "Fastest and most cost-efficient Claude model. Matches earlier Sonnet performance on coding, computer use, and agent tasks. 200k token context.",
-          "badges": [
-            "fast"
-          ],
-          "metadata": {
-            "contextWindow": "200k"
-          }
         }
       ]
     },
@@ -926,42 +475,18 @@
           "default": true
         },
         {
-          "id": "claude-sonnet-4.6",
-          "label": "Claude Sonnet 4.6",
-          "description": "Anthropic's balanced Sonnet model and Copilot's strong general-purpose coding choice. Fast and reliable for everyday agentic tasks.",
-          "badges": [
-            "balanced"
-          ]
-        },
-        {
-          "id": "claude-sonnet-5-5",
-          "label": "Claude Sonnet 5.5",
-          "description": "Anthropic's latest Sonnet in Copilot. Faster and more efficient than Sonnet 5 for day-to-day agentic coding and knowledge work.",
+          "id": "claude-sonnet-5.6",
+          "label": "Claude Sonnet 5.6",
+          "description": "Anthropic's latest Sonnet in Copilot, succeeding Sonnet 5.5. Fast and efficient for day-to-day agentic coding and knowledge work.",
           "badges": [
             "balanced",
             "fast"
           ]
         },
         {
-          "id": "claude-sonnet-5",
-          "label": "Claude Sonnet 5",
-          "description": "Previous-generation Sonnet in Copilot, superseded by Sonnet 5.5. Balances speed and capability for everyday agentic coding.",
-          "badges": [
-            "balanced"
-          ]
-        },
-        {
           "id": "claude-opus-4.8",
           "label": "Claude Opus 4.8",
           "description": "Anthropic's high-capability Opus model. Best for the hardest reasoning, long-horizon agentic work, and complex multi-file changes.",
-          "badges": [
-            "powerful"
-          ]
-        },
-        {
-          "id": "gpt-5.4",
-          "label": "GPT-5.4",
-          "description": "OpenAI's frontier GPT-5.4 model in Copilot. Strong for complex code changes, research, and long-horizon work.",
           "badges": [
             "powerful"
           ]
