@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.381"
-sourceSha: "5cd30c562356e756d728961f350843d3bccfb002"
-sourceTime: "2026-12-23T10:32:13.000Z"
+sourceSha: "331f67a078537be6708d6c0315be27d8f481d586"
+sourceTime: "2026-12-23T11:05:18.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -16,6 +16,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **Your message no longer waits for the agent to finish another chat's work**: when a thread's agent was busy with a message from another chat, such as a Discord or Zalo chat linked to the thread, a message you sent from the chat box waited with "Waiting for … to finish" until that whole turn ended, which could take minutes. It now goes to the agent right away. A message still waits only while the agent is starting or waiting for you to answer a question or approve a permission, and channels set to Queue keep their setting.
 - **Cancel on the RSI lessons page no longer goes ahead**: choosing Cancel when asked to confirm retiring, rolling back, deleting or merging a lesson, or discarding an edit, did it anyway. Cancel now leaves the lesson as it was.
 - **RSI costs agents fewer steps**: a live trial showed agents losing steps to RSI itself. In a sandboxed Codex terminal the RSI helper now says the connection was blocked and to rerun with escalation, instead of "fetch failed", and the instructions tell Codex to escalate from the first call. `retrieve` prints the receipt and one line per lesson first, so a cut-off output still has what `learn` needs. Retrieval and prompt lessons drop matches scoring under a fifth of the best one. The skill lists the allowed check kinds and a confirm example at the top, and asks for one lesson per failure recovered.
 - **Old usage-limit messages no longer schedule a resume**: after RealTimeX restarted, a terminal shows its earlier screen again, and Agent Resilience could take a usage-limit message on it for a new one and schedule another "Continue your work." Now only a message the agent prints while it is working counts. A resume that was already scheduled before the restart is kept, also when the terminal had to be reopened, and is sent once. If a terminal took a while to come back after the restart, that resume and your chat messages to it could be refused with "Controller is not allowed for terminal.write"; they now go through. The reset time is now read only from the limit message itself, so other text on the screen can't change the day or the time zone.
