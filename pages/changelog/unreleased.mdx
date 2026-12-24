@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.381"
-sourceSha: "cd146304639cf281935fe84312d89eb01b9698f5"
-sourceTime: "2026-12-24T05:47:30.000Z"
+sourceSha: "15f62f7e50872ff27bb6b28ea8cfe03d588501ed"
+sourceTime: "2026-12-24T06:43:48.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -16,6 +16,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **A briefing after an rtx session holds the conversation**: when you ended an rtx session and chose **Start fresh with a briefing** or **Take over**, the briefing held only your first request, so the new agent knew nothing of what came after it. It now carries your messages and rtx's answers, as it does after a Claude or Codex session.
 - **Creating a workspace from the command line says what was wrong with its default agent**: `realtimex-pp-cli create-workspace` with a model, provider or effort but no agent created the workspace without a default agent and reported success. It now refuses and creates nothing. When the agent, provider, model or effort isn't available, the answer names it and lists the providers the agent can use and the efforts the model accepts.
 - **"Use rtx default" no longer starts a model your account doesn't have**: when an account's RealTimeX Cloud list was empty or held only retired models, rtx still started with claude-sonnet-5-5, which the account doesn't list. rtx now refuses to start and asks you to choose a model. If the list can't be read, for example when you are offline, rtx starts as before.
 - **Continue uses the provider the conversation ran on**: after an rtx session on RealTimeX Cloud ended, choosing another provider for a fresh start and then going back to **Continue** showed the conversation's Cloud model with the other provider, such as RealTimeX Local, and could save that pair to the chat. Continue now brings back the model and the provider together.
