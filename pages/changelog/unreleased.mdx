@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "97c9aae795bd578ff912e7dcd956ddd6911ff537"
-sourceTime: "2026-12-24T10:36:52.000Z"
+sourceSha: "29b3ee3e649e49c36c24a4c75dfc8c366e108849"
+sourceTime: "2026-12-24T13:48:05.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -14,4 +14,11 @@ import { Callout } from "nextra/components";
 These are the current notes for the next stable release, covering changes since v1.2.421. They're updated as work is merged, so a development build may not include every change listed here. When the release ships, they become its notes.
 </Callout>
 
-No changes are listed yet.
+## Fixed
+
+- **The agent's state above the message box is right after a turn and after a restart**: when a turn ended, the message box and the title bar could keep saying **Working** for about five more minutes. If RealTimeX closed unexpectedly in the middle of a turn and you opened it again, they could say **Ready** while the agent was still working. They now change as soon as the turn starts or ends. An idle Codex terminal that reopened with RealTimeX no longer says **Start not confirmed**; you see that only while a message waits for Codex to start. In workspaces that end idle terminals, RealTimeX also no longer ends an agent that is still working after such a restart.
+- **A chat message missed while RealTimeX was off no longer goes unnoticed**: four cases could leave a customer's message without an answer, or tell the agent twice.
+  - **Zalo groups:** after a long time with many group messages, the newest one could be left out when RealTimeX came back. It now reads the group's own history as well. For private chats, which have no history, the channel shows that messages may be missing.
+  - **Saved messages:** RealTimeX could save the messages it missed without telling the agent about them, for example when the database was busy. It now tries again until the agent is told, and checks for such messages of the last 24 hours each time a channel starts.
+  - **After a crash:** a message the agent had when RealTimeX stopped could be taken as answered. It is now saved for the agent.
+  - **Handing a chat back:** the agent could get the same "you were off" note twice. It now gets it once.
