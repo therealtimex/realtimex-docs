@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.381"
-sourceSha: "4e41a23e2b0d37f6661656d28fec1a43f549fbdc"
-sourceTime: "2026-12-23T18:21:12.000Z"
+sourceSha: "b4153db02180002071d2cc503620d2ac8c47435d"
+sourceTime: "2026-12-24T03:33:52.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -16,7 +16,10 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **Continue uses the provider the conversation ran on**: after an rtx session on RealTimeX Cloud ended, choosing another provider for a fresh start and then going back to **Continue** showed the conversation's Cloud model with the other provider, such as RealTimeX Local, and could save that pair to the chat. Continue now brings back the model and the provider together.
+- **The model chip no longer flashes another model when you terminate rtx**: in a chat on **Use rtx default**, terminating the running session showed the model rtx had picked for a moment before the chip went back to **Use rtx default**. The chip now stays on **Use rtx default**.
 - **RealTimeX no longer keeps the computer busy looking for Claude conversations**: to know which conversation a Claude terminal was on, RealTimeX read through all the project's past conversations several times a second. After you restarted the app with Claude terminals kept open, or while a terminal waited for its first prompt, it never stopped, and could use about half a processor core. RealTimeX now knows the conversation from Claude itself and no longer searches. Restarting a Claude terminal also opens the conversation you were in after `/clear` or `/resume`, not the one the terminal was first opened with.
+- **The Files panel says when a file is binary, and the user menu and Generate API Key fit short windows**: opening a binary file, such as a.bin file, showed "Couldn't open" with Retry and advice to restart RealTimeX, which could never help. The panel now says the file is binary and can't be opened in the text editor. In a short window, the user menu and the Generate API Key dialog started above the top of the window. They now stay between the title bar and the status bar, and scroll.
 - **Your message no longer waits for the agent to finish another chat's work**: when a thread's agent was busy with a message from another chat, such as a Discord or Zalo chat linked to the thread, a message you sent from the chat box waited with "Waiting for … to finish" until that whole turn ended, which could take minutes. It now goes to the agent right away. A message still waits only while the agent is starting or waiting for you to answer a question or approve a permission, and channels set to Queue keep their setting.
 - **Cancel on the RSI lessons page no longer goes ahead**: choosing Cancel when asked to confirm retiring, rolling back, deleting or merging a lesson, or discarding an edit, did it anyway. Cancel now leaves the lesson as it was.
 - **An agent waiting for CI in a loop always hears back**: when a loop asked for its second or later CI check while RealTimeX was busy saving something else, the check could be accepted but never followed. The agent then got neither the result nor a timeout, and the loop stood still until someone noticed. RealTimeX now registers the check even while it is busy, and if that still fails it repairs it by itself, usually within 15 seconds.
