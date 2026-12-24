@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.381"
-sourceSha: "b4153db02180002071d2cc503620d2ac8c47435d"
-sourceTime: "2026-12-24T03:33:52.000Z"
+sourceSha: "cd146304639cf281935fe84312d89eb01b9698f5"
+sourceTime: "2026-12-24T05:47:30.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -16,9 +16,13 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **Creating a workspace from the command line says what was wrong with its default agent**: `realtimex-pp-cli create-workspace` with a model, provider or effort but no agent created the workspace without a default agent and reported success. It now refuses and creates nothing. When the agent, provider, model or effort isn't available, the answer names it and lists the providers the agent can use and the efforts the model accepts.
+- **"Use rtx default" no longer starts a model your account doesn't have**: when an account's RealTimeX Cloud list was empty or held only retired models, rtx still started with claude-sonnet-5-5, which the account doesn't list. rtx now refuses to start and asks you to choose a model. If the list can't be read, for example when you are offline, rtx starts as before.
 - **Continue uses the provider the conversation ran on**: after an rtx session on RealTimeX Cloud ended, choosing another provider for a fresh start and then going back to **Continue** showed the conversation's Cloud model with the other provider, such as RealTimeX Local, and could save that pair to the chat. Continue now brings back the model and the provider together.
 - **The model chip no longer flashes another model when you terminate rtx**: in a chat on **Use rtx default**, terminating the running session showed the model rtx had picked for a moment before the chip went back to **Use rtx default**. The chip now stays on **Use rtx default**.
 - **RealTimeX no longer keeps the computer busy looking for Claude conversations**: to know which conversation a Claude terminal was on, RealTimeX read through all the project's past conversations several times a second. After you restarted the app with Claude terminals kept open, or while a terminal waited for its first prompt, it never stopped, and could use about half a processor core. RealTimeX now knows the conversation from Claude itself and no longer searches. Restarting a Claude terminal also opens the conversation you were in after `/clear` or `/resume`, not the one the terminal was first opened with.
+- **RealTimeX Link says why it couldn't start**: when another program was using Link's port, RealTimeX now and then showed a raw error instead of "RealTimeX Link couldn't start: Something else is answering on RealTimeX Link's port". It now always shows that message.
+- **Creating a team no longer fails because RealTimeX was saving something else**: when anything else was saved at the wrong moment, creating a team or a Project stopped with "The team couldn't be created. Nothing was created." The creation now goes first and the other save waits its turn. If a creation still fails, nothing is left behind, and the reason is now in the log.
 - **The Files panel says when a file is binary, and the user menu and Generate API Key fit short windows**: opening a binary file, such as a.bin file, showed "Couldn't open" with Retry and advice to restart RealTimeX, which could never help. The panel now says the file is binary and can't be opened in the text editor. In a short window, the user menu and the Generate API Key dialog started above the top of the window. They now stay between the title bar and the status bar, and scroll.
 - **Your message no longer waits for the agent to finish another chat's work**: when a thread's agent was busy with a message from another chat, such as a Discord or Zalo chat linked to the thread, a message you sent from the chat box waited with "Waiting for … to finish" until that whole turn ended, which could take minutes. It now goes to the agent right away. A message still waits only while the agent is starting or waiting for you to answer a question or approve a permission, and channels set to Queue keep their setting.
 - **Cancel on the RSI lessons page no longer goes ahead**: choosing Cancel when asked to confirm retiring, rolling back, deleting or merging a lesson, or discarding an edit, did it anyway. Cancel now leaves the lesson as it was.
