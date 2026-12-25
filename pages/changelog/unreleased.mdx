@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "b8ee96c7cbf9af8af14c35807a1ed5eebd1abe1a"
-sourceTime: "2026-12-25T03:03:00.000Z"
+sourceSha: "c410f8c0e21799a347a3cc083bb1cd4bb56cc0cf"
+sourceTime: "2026-12-25T03:22:07.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -16,6 +16,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **A briefing of a channel chat keeps what the customer wrote and what was sent to them**: when you chose **Start fresh with a briefing** or **Take over** in a chat linked to a channel such as WhatsApp or Messenger, the new agent could miss the customer's messages and say that work already sent had never been done. The briefing now lists the customer's last messages with who wrote them, marked as coming from an outside person, and the latest messages already sent to the chat. It no longer copies your guidance for the agent or its notes about the person.
 - **A channel's own agent can change model again**: when a channel, a chat's workspace route or a Messenger link already had its own Claude Code or Codex agent, choosing another model or effort was refused with "Claude Code isn't available on this computer", although it was. The change now saves. Your agent can also send a WhatsApp private chat to another workspace by the chat ID it sees in the chat's history; before, that ID was refused.
 - **You are told when your Discord bot loses access to a chat it answers**: when the bot lost **View Channel** on a channel it served through its category, customers there got no answer and nothing told you. **Needs attention** now shows it, also when the access was lost while RealTimeX was off, and clears it when the access is back. The channel keeps its name and category in the **Chats** list, and the bot still catches up on missed messages in your other Discord chats.
 - **The agent answers again when staff remove the Pancake pause tag**: if staff added the tag while the agent was answering, its reply was held back, and nothing told the agent when the tag was removed. The customer waited, sometimes even after writing again. If the customer still has no answer when the tag is removed, the agent is now told right away and can reply. If staff already answered, it isn't woken and learns with the customer's next message that it is on again. How the tag stops the agent hasn't changed.
