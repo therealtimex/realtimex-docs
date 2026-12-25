@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "4f73136bbdaefaf940cf0e3c555f15a815190ec3"
-sourceTime: "2026-12-25T04:45:04.000Z"
+sourceSha: "936e0394596ab452632438849227cae9e5cdb994"
+sourceTime: "2026-12-25T09:03:27.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -14,8 +14,15 @@ import { Callout } from "nextra/components";
 These are the current notes for the next stable release, covering changes since v1.2.421. They're updated as work is merged, so a development build may not include every change listed here. When the release ships, they become its notes.
 </Callout>
 
+## Added
+
+- **Open a Cloud computer's local apps in your own browser**: in the web UI of a RealTimeX Cloud computer, **Open** on a local app pointed at your own machine, so the app never opened. It now opens in a new browser tab at the app's own address, such as `acme--invoices.cloud.realtimex.ai`. Only the computer's owner can open it, and you can use the address in another browser after entering the computer's password. A stopped app's page lets you start it. An app that needs more than one port may not work fully this way.
+
 ## Fixed
 
+- **A running local app no longer says it isn't answering while the computer is busy**: opened at its own address on a RealTimeX Cloud computer, an app that listens on the IPv6 local address, as many development servers do, could show "isn't answering" when the computer was slow for a moment. RealTimeX now waits up to 5 seconds for it.
+- **A computer with many past terminal sessions stays fast**: RealTimeX kept every ended terminal session in its list and, with the web UI open, sent the whole list again each time one session changed. After a few weeks the app and the web UI became slow. Now only the changed session is sent, and an ended session leaves the list 48 hours after its last activity (one hour if you closed it). You can still resume it from the chat's history.
+- **The web UI of a Cloud computer with Desktop confirms your browser again**: after you entered the computer's password, the page could say "can't confirm this browser right now" and Settings stayed empty, because the computer had no key of its own to sign your browser's session with. It now has one.
 - **The agent knows when your team answers a Pancake comment privately**: when someone on your team sent a private reply from a comment in Pancake, the agent wasn't told and could answer a customer your team had already answered. Pancake marks such a reply as your team's only a few seconds after it first shows it. RealTimeX now looks again and tells the agent, once. Page automations still don't count as your team.
 - **Pancake voice messages reach the agent as audio**: a customer's voice message could arrive with a meaningless name and no audio type, so the agent couldn't tell what the file was. It now arrives as an audio file with a clear name, such as voice.ogg.
 - **A briefing of a channel chat keeps what the customer wrote and what was sent to them**: when you chose **Start fresh with a briefing** or **Take over** in a chat linked to a channel such as WhatsApp or Messenger, the new agent could miss the customer's messages and say that work already sent had never been done. The briefing now lists the customer's last messages with who wrote them, marked as coming from an outside person, and the latest messages already sent to the chat. It no longer copies your guidance for the agent or its notes about the person.
