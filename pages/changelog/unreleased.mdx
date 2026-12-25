@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "936e0394596ab452632438849227cae9e5cdb994"
-sourceTime: "2026-12-25T09:03:27.000Z"
+sourceSha: "d06378f88513c0ed1a0e5b9f086a346e9e404ae7"
+sourceTime: "2026-12-25T17:20:38.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -20,6 +20,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **A healthy copy of your data opens after RealTimeX found the data file damaged**: on computers without the sqlite3 tool, RealTimeX could keep saying the data file was damaged after you copied a healthy one over it, as the screen told you to. It now notices that the file has changed and opens it.
 - **A running local app no longer says it isn't answering while the computer is busy**: opened at its own address on a RealTimeX Cloud computer, an app that listens on the IPv6 local address, as many development servers do, could show "isn't answering" when the computer was slow for a moment. RealTimeX now waits up to 5 seconds for it.
 - **A computer with many past terminal sessions stays fast**: RealTimeX kept every ended terminal session in its list and, with the web UI open, sent the whole list again each time one session changed. After a few weeks the app and the web UI became slow. Now only the changed session is sent, and an ended session leaves the list 48 hours after its last activity (one hour if you closed it). You can still resume it from the chat's history.
 - **The web UI of a Cloud computer with Desktop confirms your browser again**: after you entered the computer's password, the page could say "can't confirm this browser right now" and Settings stayed empty, because the computer had no key of its own to sign your browser's session with. It now has one.
@@ -37,3 +38,7 @@ These are the current notes for the next stable release, covering changes since 
   - **After a crash:** a message the agent had when RealTimeX stopped could be taken as answered. It is now saved for the agent.
   - **Handing a chat back:** the agent could get the same "you were off" note twice. It now gets it once.
 - **An empty chat shows that it is loading, and a past meeting has one Open button**: while a chat opened, its loading shape had the same color as the background, so in the dark theme the page looked like an empty box. The shape can now be seen in both themes. In Meetings, past and upcoming meetings showed two Open buttons that did the same; now there is one.
+
+## Changed
+
+- **RealTimeX makes its data file smaller after an update**: deleted and moved data left empty space inside the data file, so the file, and the free space each backup needs, never got smaller. The first time RealTimeX starts after this update, it rebuilds the file once and gives that space back to your disk. That start can take a few minutes longer; later starts don't. From then on, RealTimeX gives back space the file no longer needs while the app is open, in short steps. The rebuild needs free space of twice the data file's size. If there isn't enough, RealTimeX opens as usual and tries again after the next update. To see the file's size and what was done, open Settings → Backup → **Data file**.
