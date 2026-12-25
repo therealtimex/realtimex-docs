@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "769bf84990748a2f1a9d60e8119f542f45ed648b"
-sourceTime: "2026-12-25T02:28:17.000Z"
+sourceSha: "b8ee96c7cbf9af8af14c35807a1ed5eebd1abe1a"
+sourceTime: "2026-12-25T03:03:00.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -16,6 +16,8 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **A channel's own agent can change model again**: when a channel, a chat's workspace route or a Messenger link already had its own Claude Code or Codex agent, choosing another model or effort was refused with "Claude Code isn't available on this computer", although it was. The change now saves. Your agent can also send a WhatsApp private chat to another workspace by the chat ID it sees in the chat's history; before, that ID was refused.
+- **You are told when your Discord bot loses access to a chat it answers**: when the bot lost **View Channel** on a channel it served through its category, customers there got no answer and nothing told you. **Needs attention** now shows it, also when the access was lost while RealTimeX was off, and clears it when the access is back. The channel keeps its name and category in the **Chats** list, and the bot still catches up on missed messages in your other Discord chats.
 - **The agent answers again when staff remove the Pancake pause tag**: if staff added the tag while the agent was answering, its reply was held back, and nothing told the agent when the tag was removed. The customer waited, sometimes even after writing again. If the customer still has no answer when the tag is removed, the agent is now told right away and can reply. If staff already answered, it isn't woken and learns with the customer's next message that it is on again. How the tag stops the agent hasn't changed.
 - **The first reply arrives after a chat moves to another workspace and back**: the agent's first reply was refused with "This chat now belongs to another workspace", although the chat was back, and the customer got no answer. The reply now goes out. A chat that is still in another workspace stays closed to the old one.
 - **The agent's state above the message box is right after a turn and after a restart**: when a turn ended, the message box and the title bar could keep saying **Working** for about five more minutes. If RealTimeX closed unexpectedly in the middle of a turn and you opened it again, they could say **Ready** while the agent was still working. They now change as soon as the turn starts or ends. An idle Codex terminal that reopened with RealTimeX no longer says **Start not confirmed**; you see that only while a message waits for Codex to start. In workspaces that end idle terminals, RealTimeX also no longer ends an agent that is still working after such a restart.
