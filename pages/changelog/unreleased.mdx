@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "8cfaa82a48d14714092521867785d5c44639e8d3"
-sourceTime: "2026-12-24T15:42:57.000Z"
+sourceSha: "769bf84990748a2f1a9d60e8119f542f45ed648b"
+sourceTime: "2026-12-25T02:28:17.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -16,6 +16,8 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **The agent answers again when staff remove the Pancake pause tag**: if staff added the tag while the agent was answering, its reply was held back, and nothing told the agent when the tag was removed. The customer waited, sometimes even after writing again. If the customer still has no answer when the tag is removed, the agent is now told right away and can reply. If staff already answered, it isn't woken and learns with the customer's next message that it is on again. How the tag stops the agent hasn't changed.
+- **The first reply arrives after a chat moves to another workspace and back**: the agent's first reply was refused with "This chat now belongs to another workspace", although the chat was back, and the customer got no answer. The reply now goes out. A chat that is still in another workspace stays closed to the old one.
 - **The agent's state above the message box is right after a turn and after a restart**: when a turn ended, the message box and the title bar could keep saying **Working** for about five more minutes. If RealTimeX closed unexpectedly in the middle of a turn and you opened it again, they could say **Ready** while the agent was still working. They now change as soon as the turn starts or ends. An idle Codex terminal that reopened with RealTimeX no longer says **Start not confirmed**; you see that only while a message waits for Codex to start. In workspaces that end idle terminals, RealTimeX also no longer ends an agent that is still working after such a restart.
 - **A chat message missed while RealTimeX was off no longer goes unnoticed**: four cases could leave a customer's message without an answer, or tell the agent twice.
   - **Zalo groups:** after a long time with many group messages, the newest one could be left out when RealTimeX came back. It now reads the group's own history as well. For private chats, which have no history, the channel shows that messages may be missing.
