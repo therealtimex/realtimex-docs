@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "c410f8c0e21799a347a3cc083bb1cd4bb56cc0cf"
-sourceTime: "2026-12-25T03:22:07.000Z"
+sourceSha: "4f73136bbdaefaf940cf0e3c555f15a815190ec3"
+sourceTime: "2026-12-25T04:45:04.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -16,6 +16,8 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **The agent knows when your team answers a Pancake comment privately**: when someone on your team sent a private reply from a comment in Pancake, the agent wasn't told and could answer a customer your team had already answered. Pancake marks such a reply as your team's only a few seconds after it first shows it. RealTimeX now looks again and tells the agent, once. Page automations still don't count as your team.
+- **Pancake voice messages reach the agent as audio**: a customer's voice message could arrive with a meaningless name and no audio type, so the agent couldn't tell what the file was. It now arrives as an audio file with a clear name, such as voice.ogg.
 - **A briefing of a channel chat keeps what the customer wrote and what was sent to them**: when you chose **Start fresh with a briefing** or **Take over** in a chat linked to a channel such as WhatsApp or Messenger, the new agent could miss the customer's messages and say that work already sent had never been done. The briefing now lists the customer's last messages with who wrote them, marked as coming from an outside person, and the latest messages already sent to the chat. It no longer copies your guidance for the agent or its notes about the person.
 - **A channel's own agent can change model again**: when a channel, a chat's workspace route or a Messenger link already had its own Claude Code or Codex agent, choosing another model or effort was refused with "Claude Code isn't available on this computer", although it was. The change now saves. Your agent can also send a WhatsApp private chat to another workspace by the chat ID it sees in the chat's history; before, that ID was refused.
 - **You are told when your Discord bot loses access to a chat it answers**: when the bot lost **View Channel** on a channel it served through its category, customers there got no answer and nothing told you. **Needs attention** now shows it, also when the access was lost while RealTimeX was off, and clears it when the access is back. The channel keeps its name and category in the **Chats** list, and the bot still catches up on missed messages in your other Discord chats.
@@ -27,3 +29,4 @@ These are the current notes for the next stable release, covering changes since 
   - **Saved messages:** RealTimeX could save the messages it missed without telling the agent about them, for example when the database was busy. It now tries again until the agent is told, and checks for such messages of the last 24 hours each time a channel starts.
   - **After a crash:** a message the agent had when RealTimeX stopped could be taken as answered. It is now saved for the agent.
   - **Handing a chat back:** the agent could get the same "you were off" note twice. It now gets it once.
+- **An empty chat shows that it is loading, and a past meeting has one Open button**: while a chat opened, its loading shape had the same color as the background, so in the dark theme the page looked like an empty box. The shape can now be seen in both themes. In Meetings, past and upcoming meetings showed two Open buttons that did the same; now there is one.
