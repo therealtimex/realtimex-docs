@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "ded7813f2caf795d8e0dad35538ed322e16e6ed8"
-sourceTime: "2026-12-26T01:22:57.000Z"
+sourceSha: "d7042946a184caa645498ef98fab112161286de1"
+sourceTime: "2026-12-26T03:02:13.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -21,6 +21,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **The model and thinking chips no longer blink when you switch between Continue and Start fresh**: after **Start fresh** in a chat on **Use rtx default**, the **Thinking** chip disappeared for a moment and the row moved. Going back to **Continue conversation** could show the model you had just picked before the conversation's own. Both chips now go straight to the right value.
 - **A healthy copy of your data opens after RealTimeX found the data file damaged**: on computers without the sqlite3 tool, RealTimeX could keep saying the data file was damaged after you copied a healthy one over it, as the screen told you to. It now notices that the file has changed and opens it.
 - **A running local app no longer says it isn't answering while the computer is busy**: opened at its own address on a RealTimeX Cloud computer, an app that listens on the IPv6 local address, as many development servers do, could show "isn't answering" when the computer was slow for a moment. RealTimeX now waits up to 5 seconds for it.
 - **A computer with many past terminal sessions stays fast**: RealTimeX kept every ended terminal session in its list and, with the web UI open, sent the whole list again each time one session changed. After a few weeks the app and the web UI became slow. Now only the changed session is sent, and an ended session leaves the list 48 hours after its last activity (one hour if you closed it). You can still resume it from the chat's history.
