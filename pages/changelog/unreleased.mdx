@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "d06378f88513c0ed1a0e5b9f086a346e9e404ae7"
-sourceTime: "2026-12-25T17:20:38.000Z"
+sourceSha: "ded7813f2caf795d8e0dad35538ed322e16e6ed8"
+sourceTime: "2026-12-26T01:22:57.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -16,6 +16,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Added
 
+- **`rtx-capture` can record your microphone and one window of a silent app on a Mac**: recording an app that had never played a sound failed. `rtx-capture start --app-audio off --window ID --screens-every 5s` now records the microphone and screenshots of just that window, until you stop it or it reaches its time limit. It records no app or system sound itself, never takes a picture of another window or the whole screen, and goes on with the microphone if the window closes. Recording a call or a meeting works as before. Windows and Linux don't have it yet.
 - **Open a Cloud computer's local apps in your own browser**: in the web UI of a RealTimeX Cloud computer, **Open** on a local app pointed at your own machine, so the app never opened. It now opens in a new browser tab at the app's own address, such as `acme--invoices.cloud.realtimex.ai`. Only the computer's owner can open it, and you can use the address in another browser after entering the computer's password. A stopped app's page lets you start it. An app that needs more than one port may not work fully this way.
 
 ## Fixed
