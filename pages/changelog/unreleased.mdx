@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "91d30bc4c38fa719709ae9c8cda4c10508e28c42"
-sourceTime: "2026-12-26T07:34:12.000Z"
+sourceSha: "77f1ea0260f93803ed22c6486744db7b1e25cd09"
+sourceTime: "2026-12-26T07:46:33.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -23,6 +23,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **Repeating a post to another thread's chat at the hourly limit no longer risks sending it twice**: a thread's agent may post 20 messages an hour into other threads' chats. At that limit, repeating a post that had already gone out was answered with "wait", as if it were new, and trying again after the wait could post it a second time. The agent is now told that the post was already sent, or that its delivery isn't confirmed yet. A new post still waits.
 - **`rtx-capture` on Linux starts reliably while other apps open or close sound**: a recording could fail to start with `parse pw-dump: trailing characters` when the computer's sound connections changed at that moment, for example when two recordings started together. It now starts.
 - **Meeting screenshots no longer miss text-only slides**: when a slide changed only its text, the recorder took it for the same picture and could keep one screenshot in five minutes, so the slide's text never reached the meeting report. Each new text slide is now kept, while video tiles, a blinking cursor or a clock still don't add screenshots. For recording work in an app window, the recorder's new `--screens-detail` option also keeps small edits such as typed text, a dropdown or a checkbox.
 - **The model and thinking chips no longer blink when you switch between Continue and Start fresh**: after **Start fresh** in a chat on **Use rtx default**, the **Thinking** chip disappeared for a moment and the row moved. Going back to **Continue conversation** could show the model you had just picked before the conversation's own. Both chips now go straight to the right value.
@@ -51,3 +52,7 @@ These are the current notes for the next stable release, covering changes since 
 ## Changed
 
 - **RealTimeX makes its data file smaller after an update**: deleted and moved data left empty space inside the data file, so the file, and the free space each backup needs, never got smaller. The first time RealTimeX starts after this update, it rebuilds the file once and gives that space back to your disk. That start can take a few minutes longer; later starts don't. From then on, RealTimeX gives back space the file no longer needs while the app is open, in short steps. The rebuild needs free space of twice the data file's size. If there isn't enough, RealTimeX opens as usual and tries again after the next update. To see the file's size and what was done, open Settings → Backup → **Data file**.
+
+## Removed
+
+- **`selfChatMode` in the channel API**: `GET /v1/channels/plugins/:id/config` no longer returns `policies.selfChatMode` for a WhatsApp channel. It had been always `false` since WhatsApp Self-chat mode was removed. If your API client reads the field, remove that.
