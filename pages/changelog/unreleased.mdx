@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "77f1ea0260f93803ed22c6486744db7b1e25cd09"
-sourceTime: "2026-12-26T07:46:33.000Z"
+sourceSha: "781a9ee0669ad264d1a8d1a735959331140056a3"
+sourceTime: "2026-12-26T10:09:01.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -23,11 +23,14 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **Your desktop's status reaches your phone and paired desktops on time when the database is busy**: while RealTimeX was saving a lot at once, a change in your desktop's status could fail to be saved and reach them late. It now waits its turn to be saved.
 - **Repeating a post to another thread's chat at the hourly limit no longer risks sending it twice**: a thread's agent may post 20 messages an hour into other threads' chats. At that limit, repeating a post that had already gone out was answered with "wait", as if it were new, and trying again after the wait could post it a second time. The agent is now told that the post was already sent, or that its delivery isn't confirmed yet. A new post still waits.
 - **`rtx-capture` on Linux starts reliably while other apps open or close sound**: a recording could fail to start with `parse pw-dump: trailing characters` when the computer's sound connections changed at that moment, for example when two recordings started together. It now starts.
 - **Meeting screenshots no longer miss text-only slides**: when a slide changed only its text, the recorder took it for the same picture and could keep one screenshot in five minutes, so the slide's text never reached the meeting report. Each new text slide is now kept, while video tiles, a blinking cursor or a clock still don't add screenshots. For recording work in an app window, the recorder's new `--screens-detail` option also keeps small edits such as typed text, a dropdown or a checkbox.
 - **The model and thinking chips no longer blink when you switch between Continue and Start fresh**: after **Start fresh** in a chat on **Use rtx default**, the **Thinking** chip disappeared for a moment and the row moved. Going back to **Continue conversation** could show the model you had just picked before the conversation's own. Both chips now go straight to the right value.
 - **A healthy copy of your data opens after RealTimeX found the data file damaged**: on computers without the sqlite3 tool, RealTimeX could keep saying the data file was damaged after you copied a healthy one over it, as the screen told you to. It now notices that the file has changed and opens it.
+- **An agent's card in a channel chat shows what the customer wrote**: when a customer's message started the agent, its activity card and the line above the message box were titled "&lt;channel_context> You are answering a WhatsApp direct message…". They now show the customer's words, or who wrote if the message has no text.
+- **"User" in a briefing means a person**: the briefing for a new agent after a Claude Code session listed the text of the skills Claude had loaded, and its notices about finished background commands, as if you had written them. They are now left out, so more of your own messages fit in.
 - **The agent stops trying when Facebook restricts your page from messaging**: Facebook can block a page from sending private messages for a while. On Pancake the agent saw only a general error that said to try again later, so it kept trying and nobody learned why customers got no answer. On Pancake and Messenger the agent is now told that the whole page is restricted, and until when if Facebook says so, and to tell you instead of trying again.
 - **A WhatsApp group can't be saved as a private chat by mistake**: an agent could save settings for a private chat with a group's ID. RealTimeX said they were saved, but they never applied. It now refuses the wrong kind of ID and saves nothing.
 - **A running local app no longer says it isn't answering while the computer is busy**: opened at its own address on a RealTimeX Cloud computer, an app that listens on the IPv6 local address, as many development servers do, could show "isn't answering" when the computer was slow for a moment. RealTimeX now waits up to 5 seconds for it.
@@ -47,6 +50,8 @@ These are the current notes for the next stable release, covering changes since 
   - **Saved messages:** RealTimeX could save the messages it missed without telling the agent about them, for example when the database was busy. It now tries again until the agent is told, and checks for such messages of the last 24 hours each time a channel starts.
   - **After a crash:** a message the agent had when RealTimeX stopped could be taken as answered. It is now saved for the agent.
   - **Handing a chat back:** the agent could get the same "you were off" note twice. It now gets it once.
+- **The RealTimeX Agent is no longer refused because of a network sign-in page**: when a network sign-in page or a proxy answered in place of RealTimeX Cloud's model list, RealTimeX took it for an empty list and said that your account doesn't list the model. It now treats the list as not read and starts the agent.
+- **Creating a workspace says which default agent setting to change**: an effort without a model was called "not applicable", also for Claude Code and Codex, which do take one. The answer now says that an effort needs a model and lists the models that take one. A runtime option the agent doesn't have is now named.
 - **An empty chat shows that it is loading, and a past meeting has one Open button**: while a chat opened, its loading shape had the same color as the background, so in the dark theme the page looked like an empty box. The shape can now be seen in both themes. In Meetings, past and upcoming meetings showed two Open buttons that did the same; now there is one.
 
 ## Changed
