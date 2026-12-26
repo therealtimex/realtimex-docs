@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "27cbab8fe70dc5cdb67cd9bb088efc688b35383f"
-sourceTime: "2026-12-26T04:14:26.000Z"
+sourceSha: "1e8b90a196ce645401df648dbcdf2e023b8586f6"
+sourceTime: "2026-12-26T05:11:30.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -23,6 +23,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **Meeting screenshots no longer miss text-only slides**: when a slide changed only its text, the recorder took it for the same picture and could keep one screenshot in five minutes, so the slide's text never reached the meeting report. Each new text slide is now kept, while video tiles, a blinking cursor or a clock still don't add screenshots. For recording work in an app window, the recorder's new `--screens-detail` option also keeps small edits such as typed text, a dropdown or a checkbox.
 - **The model and thinking chips no longer blink when you switch between Continue and Start fresh**: after **Start fresh** in a chat on **Use rtx default**, the **Thinking** chip disappeared for a moment and the row moved. Going back to **Continue conversation** could show the model you had just picked before the conversation's own. Both chips now go straight to the right value.
 - **A healthy copy of your data opens after RealTimeX found the data file damaged**: on computers without the sqlite3 tool, RealTimeX could keep saying the data file was damaged after you copied a healthy one over it, as the screen told you to. It now notices that the file has changed and opens it.
 - **A running local app no longer says it isn't answering while the computer is busy**: opened at its own address on a RealTimeX Cloud computer, an app that listens on the IPv6 local address, as many development servers do, could show "isn't answering" when the computer was slow for a moment. RealTimeX now waits up to 5 seconds for it.
