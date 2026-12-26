@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "c9c1abbc1b671ff63ce32f8cd4005899431c1a12"
-sourceTime: "2026-12-26T21:27:11.000Z"
+sourceSha: "e929155ed0510670b19036628847e57a8bc02585"
+sourceTime: "2026-12-26T23:11:28.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -25,6 +25,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **Recording an app together with your microphone works on Windows**: the recorder could stop within a second of starting, with nothing saved, when it recorded an app's sound and your microphone at the same time. The recorded sound could also be damaged. Both are now recorded correctly.
 - **Recordings on Windows no longer end right after they start**: when Windows briefly refused to replace the recorder's status file, `rtx-capture` stopped the recording with "Access is denied", usually within the first second. It now keeps recording and writes the status again a moment later.
 - **Your desktop's status reaches your phone and paired desktops on time when the database is busy**: while RealTimeX was saving a lot at once, a change in your desktop's status could fail to be saved and reach them late. It now waits its turn to be saved.
 - **Repeating a post to another thread's chat at the hourly limit no longer risks sending it twice**: a thread's agent may post 20 messages an hour into other threads' chats. At that limit, repeating a post that had already gone out was answered with "wait", as if it were new, and trying again after the wait could post it a second time. The agent is now told that the post was already sent, or that its delivery isn't confirmed yet. A new post still waits.
