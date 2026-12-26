@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "3a2143c785bb8defbda10ba15f127401a798da84"
-sourceTime: "2026-12-26T18:29:10.000Z"
+sourceSha: "95bafa80d5726f823e2c624c672376dab8fdf72f"
+sourceTime: "2026-12-26T19:09:50.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -28,6 +28,7 @@ These are the current notes for the next stable release, covering changes since 
 - **Repeating a post to another thread's chat at the hourly limit no longer risks sending it twice**: a thread's agent may post 20 messages an hour into other threads' chats. At that limit, repeating a post that had already gone out was answered with "wait", as if it were new, and trying again after the wait could post it a second time. The agent is now told that the post was already sent, or that its delivery isn't confirmed yet. A new post still waits.
 - **`rtx-capture` on Linux starts reliably while other apps open or close sound**: a recording could fail to start with `parse pw-dump: trailing characters` when the computer's sound connections changed at that moment, for example when two recordings started together. It now starts.
 - **Meeting screenshots no longer miss text-only slides**: when a slide changed only its text, the recorder took it for the same picture and could keep one screenshot in five minutes, so the slide's text never reached the meeting report. Each new text slide is now kept, while video tiles, a blinking cursor or a clock still don't add screenshots. For recording work in an app window, the recorder's new `--screens-detail` option also keeps small edits such as typed text, a dropdown or a checkbox.
+- **A Linux recording no longer picks up other apps when your microphone goes away**: when the microphone was unplugged or a Bluetooth headset turned off during an `rtx-capture` recording of an app, the microphone track could go on with everything the computer played, or with another microphone, and nothing said so. It now stays silent, the recording lists the time without a microphone, and the same microphone is recorded again when it comes back.
 - **The model and thinking chips no longer blink when you switch between Continue and Start fresh**: after **Start fresh** in a chat on **Use rtx default**, the **Thinking** chip disappeared for a moment and the row moved. Going back to **Continue conversation** could show the model you had just picked before the conversation's own. Both chips now go straight to the right value.
 - **A healthy copy of your data opens after RealTimeX found the data file damaged**: on computers without the sqlite3 tool, RealTimeX could keep saying the data file was damaged after you copied a healthy one over it, as the screen told you to. It now notices that the file has changed and opens it.
 - **An agent's card in a channel chat shows what the customer wrote**: when a customer's message started the agent, its activity card and the line above the message box were titled "&lt;channel_context> You are answering a WhatsApp direct message…". They now show the customer's words, or who wrote if the message has no text.
