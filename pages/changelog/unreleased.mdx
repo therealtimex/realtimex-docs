@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "d7042946a184caa645498ef98fab112161286de1"
-sourceTime: "2026-12-26T03:02:13.000Z"
+sourceSha: "27cbab8fe70dc5cdb67cd9bb088efc688b35383f"
+sourceTime: "2026-12-26T04:14:26.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -16,8 +16,10 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Added
 
+- **`rtx-capture` on Windows can stop a recording when another program ends**: `rtx-capture start --stop-with-pid` was refused on Windows. It now works there as on macOS and Linux: when the program with that process id ends, however it ends, the recording stops within 2 seconds and is saved as usual. A program that isn't running, or that belongs to another user, is refused.
 - **`rtx-capture` can record your microphone and one window of a silent app on a Mac**: recording an app that had never played a sound failed. `rtx-capture start --app-audio off --window ID --screens-every 5s` now records the microphone and screenshots of just that window, until you stop it or it reaches its time limit. It records no app or system sound itself, never takes a picture of another window or the whole screen, and goes on with the microphone if the window closes. Recording a call or a meeting works as before. Windows and Linux don't have it yet.
 - **Open a Cloud computer's local apps in your own browser**: in the web UI of a RealTimeX Cloud computer, **Open** on a local app pointed at your own machine, so the app never opened. It now opens in a new browser tab at the app's own address, such as `acme--invoices.cloud.realtimex.ai`. Only the computer's owner can open it, and you can use the address in another browser after entering the computer's password. A stopped app's page lets you start it. An app that needs more than one port may not work fully this way.
+- **RealTimeX can record your calls on a Mac again, in -dev builds for now**: turn on **Notice calls** in the Meeting Minutes settings, under **Recording**. RealTimeX then notices when a call starts in an app and offers to record it, or records it by itself for the apps you choose. Everyone starts with it off and with every app at **Ask me**, also if you turned it on in an earlier -dev build. Calls in Safari and RealTimeX Browser aren't noticed, because their sound can't be recorded apart from other apps' yet. A recording keeps the call's sound and, if you choose one, your microphone. It is saved on this computer until you delete it, and you can play it or save the audio as a file. Transcripts, minutes and screenshots aren't available for calls yet. It needs a Mac with Apple silicon and macOS 14.2 or later. Releases without -dev don't show it yet. Let the people on the call know when you record.
 
 ## Fixed
 
