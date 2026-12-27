@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "e3b7f03fb1dae031d7ef4703110b295b79a4bba9"
-sourceTime: "2026-12-27T19:39:24.000Z"
+sourceSha: "91ca8be538b1811ddb4455e9b770032fe5b2655f"
+sourceTime: "2026-12-27T20:36:45.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -25,7 +25,7 @@ These are the current notes for the next stable release, covering changes since 
 - **`rtx-capture` can pause and resume a recording**: there was no way to keep a private moment, such as signing in or reading out a card number, out of a recording. `rtx-capture pause` now stops keeping sound, pictures and text until you run `rtx-capture resume`, and the pause stays in the recording as silence, so everything after it is at the right time. It never resumes by itself, and tells you if it couldn't confirm the pause. The microphone light stays on while paused. Window videos can't be paused.
 - **Open a Cloud computer's local apps in your own browser**: in the web UI of a RealTimeX Cloud computer, **Open** on a local app pointed at your own machine, so the app never opened. It now opens in a new browser tab at the app's own address, such as `acme--invoices.cloud.realtimex.ai`. Only the computer's owner can open it, and you can use the address in another browser after entering the computer's password. A stopped app's page lets you start it. An app that needs more than one port may not work fully this way.
 - **RealTimeX can record your calls on a Mac again, in -dev builds for now**: turn on **Notice calls** in the Meeting Minutes settings, under **Recording**. RealTimeX then notices when a call starts in an app and offers to record it, or records it by itself for the apps you choose. Everyone starts with it off and with every app at **Ask me**, also if you turned it on in an earlier -dev build. Calls in Safari and RealTimeX Browser aren't noticed, because their sound can't be recorded apart from other apps' yet. A recording keeps the call's sound and, if you choose one, your microphone. It is saved on this computer until you delete it, and you can play it or save the audio as a file. Transcripts, minutes and screenshots aren't available for calls yet. It needs a Mac with Apple silicon and macOS 14.2 or later. Releases without -dev don't show it yet. Let the people on the call know when you record.
-- **Your agents can turn speech into text on your own computer**: RealTimeX now includes its speech-to-text tool on Mac and Linux, and tells agents and plugins where it is (`RTX_STT_BIN`). An agent can transcribe recorded audio, with times, without sending it anywhere. The tool uses the speech models RealTimeX has already downloaded, and can download a missing one. Windows follows later.
+- **Your agents can turn speech into text on your own computer**: RealTimeX now includes its speech-to-text tool on Mac, Windows and Linux, and tells agents and plugins where it is (`RTX_STT_BIN`). An agent can transcribe recorded audio, with times, without sending it anywhere. The tool uses the speech models RealTimeX has already downloaded, and can download a missing one.
 - **Local apps can find RealTimeX's recorder**: agents and plugins are told where `rtx-capture` is, but local apps had to guess, and could pick another version's. A local app now gets the same `RTX_CAPTURE_BIN` as an agent the next time it starts. It isn't set when RealTimeX has no recorder on this computer, and an app's own settings can't change it.
 - **Account emails can arrive in your language**: RealTimeX now tells your RealTimeX account which language you use the app in, when you sign up and when you pick another one, so emails about your account can come in it. If you use RealTimeX on more than one computer, the language you picked last counts. Nothing is sent when you use RealTimeX as a guest.
 
