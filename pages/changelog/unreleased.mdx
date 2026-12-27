@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "bf1d538d39da14f76fa7f38a972b4c9cd2371308"
-sourceTime: "2026-12-27T22:00:20.000Z"
+sourceSha: "aac17d0b27e3ac5274ea6a725b506c12c8cc9fb8"
+sourceTime: "2026-12-27T22:25:26.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -32,6 +32,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **`rtx-capture` can be stopped while macOS asks about system audio**: on some versions of macOS, the first recording of an app froze until the question was answered. With `--app-audio when-heard`, the microphone was recorded for that long, even after `rtx-capture stop`. Now the recording says that it is waiting for your permission, lists the app's missing sound, and stops at once.
 - **On Windows, `rtx-capture` finds an app that another app opened**: if you opened Zoom from a meeting link in Chrome, `rtx-capture targets apps` listed its sound as Chrome's, `start --app zoom.exe` said that no process matches, and a recording of Chrome had no sound from Zoom. Zoom is now listed and recorded under its own name.
 - **A Windows recording of an app goes on when your microphone goes away**: if you unplugged the microphone or its Bluetooth connection dropped, `rtx-capture` ended the whole recording with an error. It now keeps recording the app, says at once that your microphone is gone, and notes for how long it was missing.
 - **Recording an app on a Mac no longer ends when one of its helper processes quits**: if a helper ended at the moment `rtx-capture` looked at the app, as browsers' audio helpers often do, it could no longer tell whose sound it was, or macOS refused to go on with the helpers it had just found. The recording then stopped with an error. A process that has ended now counts as gone, `rtx-capture` looks again, and the recording goes on.
