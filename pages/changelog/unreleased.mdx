@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "b472d4a8b57d319385452c11ddec73519521c9db"
-sourceTime: "2026-12-27T10:45:50.000Z"
+sourceSha: "f085e93055821865edda57702d6c8c9b2d5b514b"
+sourceTime: "2026-12-27T11:34:24.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -18,6 +18,7 @@ These are the current notes for the next stable release, covering changes since 
 
 - **`rtx-capture` on Windows can stop a recording when another program ends**: `rtx-capture start --stop-with-pid` was refused on Windows. It now works there as on macOS and Linux: when the program with that process id ends, however it ends, the recording stops within 2 seconds and is saved as usual. A program that isn't running, or that belongs to another user, is refused.
 - **`rtx-capture` can record your microphone and one window of a silent app**: on a Mac, recording an app that had never played a sound failed. `rtx-capture start --app-audio off --window ID --screens-every 5s` now records the microphone and screenshots of that window, until you stop it or it reaches its time limit. On a Mac the screenshots can include dialogs and menus attached to the window, and an attached open or save panel can expose folder and file names. It records no app or system sound itself, never takes a picture of an unrelated window or the whole screen, and goes on with the microphone if the window closes. If the microphone is unplugged, it warns and goes on with the screenshots. Recording a call or a meeting works as before. It works on macOS, Windows and Linux (X11).
+- **`rtx-capture` can record an app that hasn't played a sound yet**: on a Mac, recording an app failed if it had never played anything. `rtx-capture start --app-audio when-heard --app X` now starts at once with your microphone and records the app's own sound from when it first plays some. Add `--window ID --screens-every 5s` for screenshots of its window. `status` and `info` say what became of the app's sound: still waiting, recorded, ended because the app quit, not allowed, or lost. Your microphone goes on in every case, and no other app's sound is recorded in its place.
 - **`rtx-capture` can follow several windows in one recording**: on a Mac, a recording of your microphone and a silent app could show one window only, so work that moves between a browser and a spreadsheet was half missing. Give `--window` up to eight times with `--app-audio off`: each screenshot is now of the chosen window in front, with any menus attached to it, and there is usually none while an unrelated window or a dialog is in front. `status` and `info` say which windows were followed and when none was in front.
 - **`rtx-capture` can pause and resume a recording**: there was no way to keep a private moment, such as signing in or reading out a card number, out of a recording. `rtx-capture pause` now stops keeping sound, pictures and text until you run `rtx-capture resume`, and the pause stays in the recording as silence, so everything after it is at the right time. It never resumes by itself, and tells you if it couldn't confirm the pause. The microphone light stays on while paused. Window videos can't be paused.
 - **Open a Cloud computer's local apps in your own browser**: in the web UI of a RealTimeX Cloud computer, **Open** on a local app pointed at your own machine, so the app never opened. It now opens in a new browser tab at the app's own address, such as `acme--invoices.cloud.realtimex.ai`. Only the computer's owner can open it, and you can use the address in another browser after entering the computer's password. A stopped app's page lets you start it. An app that needs more than one port may not work fully this way.
@@ -28,6 +29,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **Recording an app on a Mac no longer ends when one of its helper processes quits**: if `rtx-capture` looked at the moment a helper had just ended, as browsers' audio helpers often do, it could no longer tell whose sound it was, and the recording stopped with an error. A process that has ended now counts as gone, and the recording goes on.
 - **A running recording on Windows is no longer reported as never started**: Windows can hide the recorder's status file for a moment while it is being updated. If you ran `rtx-capture status` or `stop` at that moment, the answer could be that the recording never started, while it went on recording. `pause` and `resume` could say that nothing was being recorded. The commands now look again for up to 2 seconds, and say so if they still can't tell. `stop --id` always asks the recorder to stop.
 - **`rtx-capture pause` says that the recording is still running when it couldn't ask for the pause**: if the recorder couldn't be asked, for example because Windows refused the file for it, the command only said that a file could not be replaced. It now says that nothing changed and that the recording is still running, or still paused for `resume`.
 - **Recording an app together with your microphone works on Windows**: the recorder could stop within a second of starting, with nothing saved, when it recorded an app's sound and your microphone at the same time. The recorded sound could also be damaged. Both are now recorded correctly.
