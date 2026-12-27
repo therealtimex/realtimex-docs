@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "ab0e77daf711878f80a97840e9791d06ac49d3da"
-sourceTime: "2026-12-27T03:33:23.000Z"
+sourceSha: "951eed4ce5d690dac5f87762d47c78742095d95d"
+sourceTime: "2026-12-27T03:39:40.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -62,6 +62,7 @@ These are the current notes for the next stable release, covering changes since 
 - **The RealTimeX Agent is no longer refused because of a network sign-in page**: when a network sign-in page or a proxy answered in place of RealTimeX Cloud's model list, RealTimeX took it for an empty list and said that your account doesn't list the model. It now treats the list as not read and starts the agent.
 - **Creating a workspace says which default agent setting to change**: an effort without a model was called "not applicable", also for Claude Code and Codex, which do take one. The answer now says that an effort needs a model and lists the models that take one. A runtime option the agent doesn't have is now named.
 - **An empty chat shows that it is loading, and a past meeting has one Open button**: while a chat opened, its loading shape had the same color as the background, so in the dark theme the page looked like an empty box. The shape can now be seen in both themes. In Meetings, past and upcoming meetings showed two Open buttons that did the same; now there is one.
+- **A meeting recording that takes long to start and is stopped before it records anything no longer blocks the next ones**: if starting took more than 10 seconds and you pressed Stop before anything was recorded, RealTimeX kept waiting for that recording to end, also after a restart, and couldn't start another one on that computer. It now accepts that end, and a computer that was already blocked recovers by itself.
 
 ## Changed
 
