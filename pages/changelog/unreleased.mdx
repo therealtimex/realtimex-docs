@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "d91c4d7f0d2b668d84388b9b51d4bc480a9a609f"
-sourceTime: "2026-12-27T18:01:37.000Z"
+sourceSha: "e4de4d46e15eac9601cf6809b2d768405ba53846"
+sourceTime: "2026-12-27T18:09:30.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -16,6 +16,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Added
 
+- **Local apps can find RealTimeX's speech and video tools**: a local app that turns speech into text, or saves a recording as a video, had to guess where the tools are. The next time it starts, it gets the same paths as an agent: `RTX_STT_BIN` for speech, which its own settings can't change, and `RTX_CAPTURE_FFMPEG` for video, unless its settings name another ffmpeg. A path isn't set when RealTimeX doesn't have that tool on this computer.
 - **`rtx-capture` on Windows can stop a recording when another program ends**: `rtx-capture start --stop-with-pid` was refused on Windows. It now works there as on macOS and Linux: when the program with that process id ends, however it ends, the recording stops within 2 seconds and is saved as usual. A program that isn't running, or that belongs to another user, is refused.
 - **`rtx-capture` can record your microphone and one window of a silent app**: on a Mac, recording an app that had never played a sound failed. `rtx-capture start --app-audio off --window ID --screens-every 5s` now records the microphone and screenshots of that window, until you stop it or it reaches its time limit. On a Mac the screenshots can include dialogs and menus attached to the window, and an attached open or save panel can expose folder and file names. It records no app or system sound itself, never takes a picture of an unrelated window or the whole screen, and goes on with the microphone if the window closes. If the microphone is unplugged, it warns and goes on with the screenshots. Recording a call or a meeting works as before. It works on macOS, Windows and Linux (X11).
 - **`rtx-capture` can record an app that hasn't played a sound yet**: on a Mac, recording an app failed if it had never played anything. `rtx-capture start --app-audio when-heard --app X` now starts at once with your microphone and records the app's own sound from when it first plays some. Add `--window ID --screens-every 5s` for screenshots of its window. `status` and `info` say what became of the app's sound: still waiting, recorded, ended because the app quit, not allowed, or lost. Your microphone goes on in every case, and no other app's sound is recorded in its place.
