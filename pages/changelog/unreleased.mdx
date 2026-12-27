@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "ffdcff5bd5fe57201f2ddb9d871965c1309ba61e"
-sourceTime: "2026-12-27T16:05:49.000Z"
+sourceSha: "5b8e34a70d71325fa395dea1c6709082920f0e5b"
+sourceTime: "2026-12-27T16:37:15.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -29,6 +29,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **On Windows, `rtx-capture` finds an app that another app opened**: if you opened Zoom from a meeting link in Chrome, `rtx-capture targets apps` listed its sound as Chrome's, `start --app zoom.exe` said that no process matches, and a recording of Chrome had no sound from Zoom. Zoom is now listed and recorded under its own name.
 - **A Windows recording of an app goes on when your microphone goes away**: if you unplugged the microphone or its Bluetooth connection dropped, `rtx-capture` ended the whole recording with an error. It now keeps recording the app, says at once that your microphone is gone, and notes for how long it was missing.
 - **Recording an app on a Mac no longer ends when one of its helper processes quits**: if a helper ended at the moment `rtx-capture` looked at the app, as browsers' audio helpers often do, it could no longer tell whose sound it was, or macOS refused to go on with the helpers it had just found. The recording then stopped with an error. A process that has ended now counts as gone, `rtx-capture` looks again, and the recording goes on.
 - **A running recording on Windows is no longer reported as never started**: Windows can hide the recorder's status file for a moment while it is being updated. If you ran `rtx-capture status` or `stop` at that moment, the answer could be that the recording never started, while it went on recording. `pause` and `resume` could say that nothing was being recorded. The commands now look again for up to 2 seconds, and say so if they still can't tell. `stop --id` always asks the recorder to stop.
