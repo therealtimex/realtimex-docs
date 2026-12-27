@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "a71d9f848e5af894fcb7a4e7e4476a82550c911a"
-sourceTime: "2026-12-27T12:17:43.000Z"
+sourceSha: "f1c547281550f8a553052285212969e62f32bd80"
+sourceTime: "2026-12-27T13:23:43.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -29,6 +29,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **A Windows recording of an app goes on when your microphone goes away**: if you unplugged the microphone or its Bluetooth connection dropped, `rtx-capture` ended the whole recording with an error. It now keeps recording the app, says at once that your microphone is gone, and notes for how long it was missing.
 - **Recording an app on a Mac no longer ends when one of its helper processes quits**: if `rtx-capture` looked at the moment a helper had just ended, as browsers' audio helpers often do, it could no longer tell whose sound it was, and the recording stopped with an error. A process that has ended now counts as gone, and the recording goes on.
 - **A running recording on Windows is no longer reported as never started**: Windows can hide the recorder's status file for a moment while it is being updated. If you ran `rtx-capture status` or `stop` at that moment, the answer could be that the recording never started, while it went on recording. `pause` and `resume` could say that nothing was being recorded. The commands now look again for up to 2 seconds, and say so if they still can't tell. `stop --id` always asks the recorder to stop.
 - **`rtx-capture pause` says that the recording is still running when it couldn't ask for the pause**: if the recorder couldn't be asked, for example because Windows refused the file for it, the command only said that a file could not be replaced. It now says that nothing changed and that the recording is still running, or still paused for `resume`.
