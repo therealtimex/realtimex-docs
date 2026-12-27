@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "f085e93055821865edda57702d6c8c9b2d5b514b"
-sourceTime: "2026-12-27T11:34:24.000Z"
+sourceSha: "a71d9f848e5af894fcb7a4e7e4476a82550c911a"
+sourceTime: "2026-12-27T12:17:43.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -65,8 +65,14 @@ These are the current notes for the next stable release, covering changes since 
   - **After a crash:** a message the agent had when RealTimeX stopped could be taken as answered. It is now saved for the agent.
   - **Handing a chat back:** the agent could get the same "you were off" note twice. It now gets it once.
 - **The RealTimeX Agent is no longer refused because of a network sign-in page**: when a network sign-in page or a proxy answered in place of RealTimeX Cloud's model list, RealTimeX took it for an empty list and said that your account doesn't list the model. It now treats the list as not read and starts the agent.
+- **Naming a RealTimeX Cloud model while Cloud can't be reached no longer says the model doesn't exist**: when the list of Cloud models couldn't be read, setting a workspace's default agent or creating a workspace with a named Cloud model answered that the model is not available, so an agent picked another one. The answer now says the list could not be read and to try again. The page for a new agent team says so too, instead of calling RealTimeX Cloud not configured.
 - **Creating a workspace says which default agent setting to change**: an effort without a model was called "not applicable", also for Claude Code and Codex, which do take one. The answer now says that an effort needs a model and lists the models that take one. A runtime option the agent doesn't have is now named.
 - **An empty chat shows that it is loading, and a past meeting has one Open button**: while a chat opened, its loading shape had the same color as the background, so in the dark theme the page looked like an empty box. The shape can now be seen in both themes. In Meetings, past and upcoming meetings showed two Open buttons that did the same; now there is one.
+- **An agent's card shows your words when you attach a file**: when a message with a file started the agent, its activity card and the line above the message box were titled "Use this staged local file directly:" and a path on your computer. They now show what you wrote or, for a message with only files, the names of the files.
+- **"Agent stopped" notifications show the task again after a restart**: when RealTimeX had restarted while an agent was running, the notification about that agent stopping didn't say what it was working on. It now shows the same title as the agent's card.
+- **A new agent knows about answers you posted to a chat later**: the briefing for a new agent lists the last 10 messages the chat received. An older answer that you posted with **Post to chat** could be missing or have the time it was written. It is now listed by when the chat received it.
+- **Starting a recording or saving the host settings works while the database is busy**: when RealTimeX was saving something else at that moment, starting a meeting recording or saving this computer's capacity, status timing or paired-desktop status settings could fail at once. Both now wait their turn to be saved.
+- **A file in a narrow Files panel no longer goes blank when you open the AI panel**: when there was no room for the AI panel, the file disappeared as well, **Expand** did nothing, and the panel was still blank after a restart. The file now stays, and **Expand** always brings it back. A file that your computer doesn't let RealTimeX read now says so instead of asking you to sign in, and reopening the slash menu no longer reads out the previous search's result count to screen readers.
 - **A meeting recording that takes long to start and is stopped before it records anything no longer blocks the next ones**: if starting took more than 10 seconds and you pressed Stop before anything was recorded, RealTimeX kept waiting for that recording to end, also after a restart, and couldn't start another one on that computer. It now accepts that end, and a computer that was already blocked recovers by itself.
 
 ## Changed
