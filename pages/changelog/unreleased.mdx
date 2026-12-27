@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "b7f7f7865373ba09fe8ade301b52666cab48c482"
-sourceTime: "2026-12-27T10:02:03.000Z"
+sourceSha: "b472d4a8b57d319385452c11ddec73519521c9db"
+sourceTime: "2026-12-27T10:45:50.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -23,6 +23,7 @@ These are the current notes for the next stable release, covering changes since 
 - **Open a Cloud computer's local apps in your own browser**: in the web UI of a RealTimeX Cloud computer, **Open** on a local app pointed at your own machine, so the app never opened. It now opens in a new browser tab at the app's own address, such as `acme--invoices.cloud.realtimex.ai`. Only the computer's owner can open it, and you can use the address in another browser after entering the computer's password. A stopped app's page lets you start it. An app that needs more than one port may not work fully this way.
 - **RealTimeX can record your calls on a Mac again, in -dev builds for now**: turn on **Notice calls** in the Meeting Minutes settings, under **Recording**. RealTimeX then notices when a call starts in an app and offers to record it, or records it by itself for the apps you choose. Everyone starts with it off and with every app at **Ask me**, also if you turned it on in an earlier -dev build. Calls in Safari and RealTimeX Browser aren't noticed, because their sound can't be recorded apart from other apps' yet. A recording keeps the call's sound and, if you choose one, your microphone. It is saved on this computer until you delete it, and you can play it or save the audio as a file. Transcripts, minutes and screenshots aren't available for calls yet. It needs a Mac with Apple silicon and macOS 14.2 or later. Releases without -dev don't show it yet. Let the people on the call know when you record.
 - **Your agents can turn speech into text on your own computer**: RealTimeX now includes its speech-to-text tool on Mac and Linux, and tells agents and plugins where it is (`RTX_STT_BIN`). An agent can transcribe recorded audio, with times, without sending it anywhere. The tool uses the speech models RealTimeX has already downloaded, and can download a missing one. Windows follows later.
+- **Local apps can find RealTimeX's recorder**: agents and plugins are told where `rtx-capture` is, but local apps had to guess, and could pick another version's. A local app now gets the same `RTX_CAPTURE_BIN` as an agent the next time it starts. It isn't set when RealTimeX has no recorder on this computer, and an app's own settings can't change it.
 - **Account emails can arrive in your language**: RealTimeX now tells your RealTimeX account which language you use the app in, when you sign up and when you pick another one, so emails about your account can come in it. If you use RealTimeX on more than one computer, the language you picked last counts. Nothing is sent when you use RealTimeX as a guest.
 
 ## Fixed
