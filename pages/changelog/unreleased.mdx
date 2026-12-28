@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "6396ccdb6b2cc66eed528632bb17aa061e16b74b"
-sourceTime: "2026-12-28T04:44:14.000Z"
+sourceSha: "cdadf71a3b0b125a85ea3245f976b2d8d0437f87"
+sourceTime: "2026-12-28T05:08:13.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -18,6 +18,7 @@ These are the current notes for the next stable release, covering changes since 
 
 - **Local apps can find RealTimeX's speech and video tools**: a local app that turns speech into text, or saves a recording as a video, had to guess where the tools are. The next time it starts, it gets the same paths as an agent: `RTX_STT_BIN` for speech, which its own settings can't change, and `RTX_CAPTURE_FFMPEG` for video, unless its settings name another ffmpeg. A path isn't set when RealTimeX doesn't have that tool on this computer.
 - **`rtx-capture` on Linux can record one running copy of an app**: `start --exact-app` keeps other apps and other copies of the same program out, and refuses to start when it can't tell them apart. Nothing uses it yet: call recording stays off on Linux.
+- **RealTimeX tells you when your microphone stops during a recorded call**: if it is unplugged or stops working, the recording goes on with the other side, and RealTimeX says when your microphone stopped and when it is recorded again.
 - **Add or remove windows while a recording runs**: on macOS, an app or agent that records chosen windows with RealTimeX's recorder can now add a window or take one off the list without starting over, also while the recording is paused. Once a removal is confirmed, nothing more of that window is recorded (before macOS 14.2 it can still show if it is attached to a window that stays, such as its dialog). Pictures taken before it stay in the recording.
 - **`rtx-capture` can wait for an app's sound on Linux**: `rtx-capture start --app-audio when-heard --app X` now works on Linux too. The recording starts at once with the microphone, although the app hasn't played anything yet, and has the app's own sound from the moment it first plays.
 - **`rtx-capture` can wait for an app's sound on Windows 11**: `rtx-capture start --app-audio when-heard --app X` now works on Windows 11 as it does on macOS. The recording starts at once with the microphone, although the app hasn't played anything yet, and has the app's own sound from the moment it first plays.
@@ -104,6 +105,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Changed
 
+- **RealTimeX says that something looks like a call, not that it is one**: a meeting's waiting page can look the same as the call itself. So the offer to record now says "Looks like a call", and the settings say that a recording can start on a waiting page, before you join. Your choices for each app stay as they are.
 - **RealTimeX makes its data file smaller after an update**: deleted and moved data left empty space inside the data file, so the file, and the free space each backup needs, never got smaller. The first time RealTimeX starts after this update, it rebuilds the file once and gives that space back to your disk. That start can take a few minutes longer; later starts don't. From then on, RealTimeX gives back space the file no longer needs while the app is open, in short steps. The rebuild needs free space of twice the data file's size. If there isn't enough, RealTimeX opens as usual and tries again after the next update. To see the file's size and what was done, open Settings → Backup → **Data file**.
 
 ## Removed
