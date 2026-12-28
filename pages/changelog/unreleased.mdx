@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "d664c45636325ef4409df1c8faf9ae0ca9c6b38a"
-sourceTime: "2026-12-28T10:15:07.000Z"
+sourceSha: "799970817842fe2c9c77c287b724046195c1ad64"
+sourceTime: "2026-12-28T15:41:16.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -37,6 +37,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **rtx starts with a first message that begins with @**: a new or continued rtx session whose first message started with `@`, such as `@hello how are you`, closed with "File not found" and the message was lost. rtx now gets the message as you typed it.
 - **A Claude subagent's steps show while they run**: when Claude handed work to a subagent, most of the subagent's steps, such as reading a web page, appeared in the chat only once they had finished. They now appear as soon as they start, like Claude's own.
 - **After a crash, a message can no longer approve what an agent is asking your permission for**: if RealTimeX crashed while an agent was waiting for your approval, the agent asked again in its own terminal, and the next message sent to that chat could approve the command. The request now comes back as a card when you reopen RealTimeX, and messages wait for your answer. If Devin or Claude Code is asking in its own terminal instead, messages wait for your answer there.
 - **Typing no longer freezes when you have many browser sessions**: listing RealTimeX Browser sessions got much slower with every session you had saved, and the app stopped responding while it worked. With several hundred saved sessions, that could take many seconds. The list now loads in a fraction of the time, and the app stays responsive meanwhile.
@@ -111,6 +112,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Changed
 
+- **The RealtimeX Agent is version 1.3.0**: rtx is now built on pi 1.11.0, up from 1.8.0.
 - **RealTimeX says that something looks like a call, not that it is one**: a meeting's waiting page can look the same as the call itself. So the offer to record now says "Looks like a call", and the settings say that a recording can start on a waiting page, before you join. Your choices for each app stay as they are.
 - **RealTimeX makes its data file smaller after an update**: deleted and moved data left empty space inside the data file, so the file, and the free space each backup needs, never got smaller. The first time RealTimeX starts after this update, it rebuilds the file once and gives that space back to your disk. That start can take a few minutes longer; later starts don't. From then on, RealTimeX gives back space the file no longer needs while the app is open, in short steps. The rebuild needs free space of twice the data file's size. If there isn't enough, RealTimeX opens as usual and tries again after the next update. To see the file's size and what was done, open Settings → Backup → **Data file**.
 
