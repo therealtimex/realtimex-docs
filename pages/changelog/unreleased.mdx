@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "470dd0737f69888cd0957b1c6d9c1853e8506a93"
-sourceTime: "2026-12-28T04:35:29.000Z"
+sourceSha: "6396ccdb6b2cc66eed528632bb17aa061e16b74b"
+sourceTime: "2026-12-28T04:44:14.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -53,6 +53,8 @@ These are the current notes for the next stable release, covering changes since 
 - **Briefings say who wrote what**: when a new agent takes over a thread, its briefing no longer lists a summary Claude wrote of its own session, or RealTimeX's notes such as a scheduled wake or an off-time note, as "User". They now have their own labels and no longer take the places of your messages.
 - **Private replies to comments say when Facebook restricts your page**: when Facebook stops a Pancake page from sending private messages, the agent now learns that the whole page is restricted, and until when if Facebook gives a date. It can tell you, and still answer under the comment.
 - **A dropped connection no longer silences a Pancake chat for 30 minutes**: when the connection dropped while RealTimeX was sending a message, it could take its own message for a reply from your team and leave the customer's next messages unanswered. It now recognises its own message.
+- **The note about missed messages goes out on time, and never while a channel is off**: when a second note falls due while the first is being sent, it now follows right away instead of waiting for the customer's next message. A channel you turn off sends no note until you turn it on again. Zalo Personal also notices more reliably when Zalo sent only part of the missed messages.
+- **Messages that arrive as the app crashes are no longer reported as lost by mistake**: a Zalo private message caught in a crash is now picked up at the next start even when another private chat has newer messages. In every channel, a message that was already saved to the thread is no longer listed as not delivered.
 - **A Windows recording of an app goes on when your microphone goes away**: if you unplugged the microphone or its Bluetooth connection dropped, `rtx-capture` ended the whole recording with an error. It now keeps recording the app, says at once that your microphone is gone, and notes for how long it was missing.
 - **Recording an app on a Mac no longer ends when one of its helper processes quits**: if a helper ended at the moment `rtx-capture` looked at the app, as browsers' audio helpers often do, it could no longer tell whose sound it was, or macOS refused to go on with the helpers it had just found. The recording then stopped with an error. A process that has ended now counts as gone, `rtx-capture` looks again, and the recording goes on.
 - **A running recording on Windows is no longer reported as never started**: Windows can hide the recorder's status file for a moment while it is being updated. If you ran `rtx-capture status` or `stop` at that moment, the answer could be that the recording never started, while it went on recording. `pause` and `resume` could say that nothing was being recorded. The commands now look again for up to 2 seconds, and say so if they still can't tell. `stop --id` always asks the recorder to stop.
