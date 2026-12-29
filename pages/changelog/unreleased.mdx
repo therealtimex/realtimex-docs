@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "0028089d273691721d92b581834d50879a5576e6"
-sourceTime: "2026-12-29T07:33:59.000Z"
+sourceSha: "5dd9c141f3f7ec28fdfdcc60062ce04439e28fd1"
+sourceTime: "2026-12-29T10:15:40.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -130,6 +130,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Changed
 
+- **Quit, Restart and Update name your agent sessions by thread**: each session shows its thread's name and whether it is working or idle, with working sessions first, instead of the same "@claude terminal" on every row. The Update dialog no longer lists a working agent twice.
 - **The RealtimeX Agent is version 1.3.0**: rtx is now built on pi 1.11.0, up from 1.8.0.
 - **The agent that handles your Needs attention alerts gets fewer of them, and only when they matter**: when another agent's turn looks stuck but its tools are still finishing, the alert waits, and is sent only if that stops. Alerts that arrive while the agent that handles them is busy wait until its turn ends and then come as one message, instead of piling up. An alert that waits this way is no longer dropped after 30 minutes.
 - **RealTimeX says that something looks like a call, not that it is one**: a meeting's waiting page can look the same as the call itself. So the offer to record now says "Looks like a call", and the settings say that a recording can start on a waiting page, before you join. Your choices for each app stay as they are.
