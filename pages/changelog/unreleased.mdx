@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "9c282afc91b2e374778a6f03c8715c906b271864"
-sourceTime: "2026-12-29T04:45:27.000Z"
+sourceSha: "0028089d273691721d92b581834d50879a5576e6"
+sourceTime: "2026-12-29T07:33:59.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -15,6 +15,8 @@ These are the current notes for the next stable release, covering changes since 
 </Callout>
 
 ## Added
+
+- **`rtx-capture` can limit how much is recorded, without counting pauses**: `--max-duration` also counts the time a recording is paused, so a long pause used up the time you had left. `rtx-capture start --max-recorded-duration 10m` now ends an audio recording once 10 minutes are recorded, however long it was paused. `--max-duration` still applies, so a pause you forgot doesn't last for ever.
 
 - **Record the window you are working in**: on a Mac with macOS 14.2 or later, `rtx-capture start --app-audio off --follow --screens-every 5s` takes its screenshots of whichever window is in front, also one you open during the recording, with no limit on how many.
 
@@ -43,6 +45,9 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **Opening a Cloud computer no longer lands on a sign-out page**: opening a RealTimeX Cloud computer in your browser after some time away could show the RealTimeX account sign-out page instead of the app, until you opened the address again. It now opens as the computer's account the first time.
+- **The @ list says when a file search failed**: if RealTimeX couldn't search your files, the list now says so and offers Retry. Before, it said that no files matched, even when the file was there.
+- **Enter sends a message that ends in an unknown @ word**: when the `@` list finds nothing, as in `Please read @/some/path` or `thanks @anna`, Enter now closes the list and sends the message. Before, Enter did nothing. Enter on a match still adds it without sending.
 - **rtx starts with a first message that begins with @**: a new or continued rtx session whose first message started with `@`, such as `@hello how are you`, closed with "File not found" and the message was lost. rtx now gets the message as you typed it.
 - **Agents hear about messages that came in while a channel was off, even when the first try fails**: once a channel is on again, RealTimeX tells the agent which messages it missed. If the agent's terminal couldn't take that note, it wasn't sent again, so a customer who didn't write again got no answer. RealTimeX now keeps trying until the agent has the note, and first checks that it didn't arrive already, so the agent isn't told twice.
 - **A Claude subagent's steps show while they run**: when Claude handed work to a subagent, most of the subagent's steps, such as reading a web page, appeared in the chat only once they had finished. They now appear as soon as they start, like Claude's own.
