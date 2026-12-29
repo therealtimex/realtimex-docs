@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "015c3f1daba527f278d5b6540a0aa86c8b53acff"
-sourceTime: "2026-12-29T01:46:56.000Z"
+sourceSha: "274045912dc13f6873a57e1e1a63451b395dc711"
+sourceTime: "2026-12-29T02:52:39.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -44,6 +44,7 @@ These are the current notes for the next stable release, covering changes since 
 - **A Claude subagent's steps show while they run**: when Claude handed work to a subagent, most of the subagent's steps, such as reading a web page, appeared in the chat only once they had finished. They now appear as soon as they start, like Claude's own.
 - **After a crash, a message can no longer approve what an agent is asking your permission for**: if RealTimeX crashed while an agent was waiting for your approval, the agent asked again in its own terminal, and the next message sent to that chat could approve the command. The request now comes back as a card when you reopen RealTimeX, and messages wait for your answer. If Devin or Claude Code is asking in its own terminal instead, messages wait for your answer there.
 - **Typing no longer freezes when you have many browser sessions**: listing RealTimeX Browser sessions got much slower with every session you had saved, and the app stopped responding while it worked. With several hundred saved sessions, that could take many seconds. The list now loads in a fraction of the time, and the app stays responsive meanwhile.
+- **PDFs open in the Files panel**: a PDF in the workspace folder always ended with "Failed to load PDF". Now it opens, and you can ask the assistant about text you select in it.
 - **Questions show in front of an open local app**: with a local app's tab in front, the question asked when you quit opened behind the app's page, so quitting seemed to do nothing. That question and RealTimeX's other dialogs now show in front, and the app's page comes back as you left it.
 - **Typing stays smooth while Claude agents work in long sessions**: each time a Claude agent used a tool, RealTimeX read that agent's whole conversation file, so typing could freeze for a second or more when several long sessions were running. It now reads only the end of the file, in the background.
 - **A local app's tab follows the app after a restart**: when a local app started again on another port, its open tab stayed on the old address, and **Open** went back to that broken page. The tab now moves to the app's new address by itself, and **Open** always shows the app where it runs.
