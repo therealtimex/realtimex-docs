@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "61bd510eae9040f5ec976c78efcdc9fb418396bd"
-sourceTime: "2026-12-29T13:51:26.000Z"
+sourceSha: "c7358062f6818441b14e5e41c1d8efbb676a840f"
+sourceTime: "2026-12-29T15:35:34.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -35,6 +35,7 @@ These are the current notes for the next stable release, covering changes since 
 - **One warning when Facebook restricts your page**: when Facebook stops a Messenger or Pancake page from sending messages, you get one warning in Needs attention, and the channel shows why and until when. Customers can still write, and public replies to comments still work.
 - **`rtx-capture` can wait for an app's sound on Linux**: `rtx-capture start --app-audio when-heard --app X` now works on Linux too. The recording starts at once with the microphone, although the app hasn't played anything yet, and has the app's own sound from the moment it first plays.
 - **`rtx-capture` can wait for an app's sound on Windows 11**: `rtx-capture start --app-audio when-heard --app X` now works on Windows 11 as it does on macOS. The recording starts at once with the microphone, although the app hasn't played anything yet, and has the app's own sound from the moment it first plays.
+- **Decision models through your RealTimeX Cloud account**: **RealTimeX Cloud** is now the default in **Settings → AI Providers → Decision Models**, with no API key to enter. It helps Companion choose how to handle your requests, and it can check commands for Terminal Auto-Approve and incoming channel messages if you turn those on. A one-time card tells you what is sent (to RealTimeX Cloud, which passes it to TypeSafe) and that it uses your compute credits. Nothing is sent until you choose **Continue**, and you can turn each feature off at any time. If you already chose a provider, chose None or set up a local model, that stays as it is.
 - **rtx can use OpenRouter**: the model picker for rtx now lists OpenRouter next to RealTimeX Cloud, RealTimeX Local and NVIDIA NIM. Add your OpenRouter API key in **Settings › LLM › OpenRouter**, then choose OpenRouter and a model for rtx in a chat, a terminal, a heartbeat or as a workspace's default agent. Only models that can call tools are listed, each with its own thinking levels. Usage is billed to your OpenRouter account.
 - **`rtx-capture` on Windows can stop a recording when another program ends**: `rtx-capture start --stop-with-pid` was refused on Windows. It now works there as on macOS and Linux: when the program with that process id ends, however it ends, the recording stops within 2 seconds and is saved as usual. A program that isn't running, or that belongs to another user, is refused.
 - **`rtx-capture` can record your microphone and one window of a silent app**: on a Mac, recording an app that had never played a sound failed. `rtx-capture start --app-audio off --window ID --screens-every 5s` now records the microphone and screenshots of that window, until you stop it or it reaches its time limit. On a Mac the screenshots can include dialogs and menus attached to the window, usually at full size also where they stick out, and an attached open or save panel can expose folder and file names. It records no app or system sound itself, never takes a picture of an unrelated window or the whole screen, and goes on with the microphone if the window closes. If the microphone is unplugged, it warns and goes on with the screenshots. Recording a call or a meeting works as before. It works on macOS, Windows and Linux (X11).
