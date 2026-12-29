@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "babf9e24060608b6e7b5f74982a0a1a00b0f5a8d"
-sourceTime: "2026-12-29T04:14:02.000Z"
+sourceSha: "9c282afc91b2e374778a6f03c8715c906b271864"
+sourceTime: "2026-12-29T04:45:27.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -91,7 +91,7 @@ These are the current notes for the next stable release, covering changes since 
 - **`rtx-capture` says at once when your microphone goes away while it records an app**: on a Mac and on Linux, the recording went on without your voice, and its event log said so only once the microphone was back or the recording had ended. The log now gets a warning at that moment, and `rtx-capture info` says how long the microphone was gone.
 - **The model and thinking chips no longer blink when you switch between Continue and Start fresh**: after **Start fresh** in a chat on **Use rtx default**, the **Thinking** chip disappeared for a moment and the row moved. Going back to **Continue conversation** could show the model you had just picked before the conversation's own. Both chips now go straight to the right value.
 - **A healthy copy of your data opens after RealTimeX found the data file damaged**: on computers without the sqlite3 tool, RealTimeX could keep saying the data file was damaged after you copied a healthy one over it, as the screen told you to. It now notices that the file has changed and opens it.
-- **An agent's card in a channel chat shows what the customer wrote**: when a customer's message started the agent, its activity card and the line above the message box were titled "&lt;channel_context> You are answering a WhatsApp direct message…". They now show the customer's words, or who wrote if the message has no text.
+- **An agent's card in a channel chat shows what the customer wrote**: when a customer's message started the agent, its activity card and the line above the message box were titled with the app's own instructions to the agent ("You are answering a WhatsApp direct message…"). They now show the customer's words, or who wrote if the message has no text.
 - **"User" in a briefing means a person**: the briefing for a new agent after a Claude Code session listed the text of the skills Claude had loaded, and its notices about finished background commands, as if you had written them. They are now left out, so more of your own messages fit in.
 - **The agent stops trying when Facebook restricts your page from messaging**: Facebook can block a page from sending private messages for a while. On Pancake the agent saw only a general error that said to try again later, so it kept trying and nobody learned why customers got no answer. On Pancake and Messenger the agent is now told that the whole page is restricted, and until when if Facebook says so, and to tell you instead of trying again.
 - **A WhatsApp group can't be saved as a private chat by mistake**: an agent could save settings for a private chat with a group's ID. RealTimeX said they were saved, but they never applied. It now refuses the wrong kind of ID and saves nothing.
@@ -126,6 +126,7 @@ These are the current notes for the next stable release, covering changes since 
 ## Changed
 
 - **The RealtimeX Agent is version 1.3.0**: rtx is now built on pi 1.11.0, up from 1.8.0.
+- **The agent that handles your Needs attention alerts gets fewer of them, and only when they matter**: when another agent's turn looks stuck but its tools are still finishing, the alert waits, and is sent only if that stops. Alerts that arrive while the agent that handles them is busy wait until its turn ends and then come as one message, instead of piling up. An alert that waits this way is no longer dropped after 30 minutes.
 - **RealTimeX says that something looks like a call, not that it is one**: a meeting's waiting page can look the same as the call itself. So the offer to record now says "Looks like a call", and the settings say that a recording can start on a waiting page, before you join. Your choices for each app stay as they are.
 - **RealTimeX makes its data file smaller after an update**: deleted and moved data left empty space inside the data file, so the file, and the free space each backup needs, never got smaller. The first time RealTimeX starts after this update, it rebuilds the file once and gives that space back to your disk. That start can take a few minutes longer; later starts don't. From then on, RealTimeX gives back space the file no longer needs while the app is open, in short steps. The rebuild needs free space of twice the data file's size. If there isn't enough, RealTimeX opens as usual and tries again after the next update. To see the file's size and what was done, open Settings → Backup → **Data file**.
 
