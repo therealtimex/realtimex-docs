@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "db1603543fd3eb81e7df2115754f0b56bc4dbbcb"
-sourceTime: "2026-12-29T16:39:58.000Z"
+sourceSha: "6fc293ef3664005f0308d7330997d5251ed1953c"
+sourceTime: "2026-12-29T17:46:15.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -16,6 +16,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Added
 
+- **Local apps: a small floating bar while an app records**: on macOS 14 and later, a local app that records your screen and microphone can show a bar that stays above other windows, with how long it has recorded and Pause, Resume and Stop. It says when a pause or a stop isn't confirmed yet, warns two minutes before the time limit, and afterwards says what was saved. The bar is never in the app's pictures.
 - **`rtx-capture` can limit how much is recorded, without counting pauses**: `--max-duration` also counts the time a recording is paused, so a long pause used up the time you had left. `rtx-capture start --max-recorded-duration 10m` now ends an audio recording once 10 minutes are recorded, however long it was paused. `--max-duration` still applies, so a pause you forgot doesn't last for ever.
 
 - **Record the window you are working in**: on a Mac with macOS 14.2 or later, `rtx-capture start --app-audio off --follow --screens-every 5s` takes its screenshots of whichever window is in front, also one you open during the recording, with no limit on how many.
