@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "274045912dc13f6873a57e1e1a63451b395dc711"
-sourceTime: "2026-12-29T02:52:39.000Z"
+sourceSha: "babf9e24060608b6e7b5f74982a0a1a00b0f5a8d"
+sourceTime: "2026-12-29T04:14:02.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -15,6 +15,10 @@ These are the current notes for the next stable release, covering changes since 
 </Callout>
 
 ## Added
+
+- **Record the window you are working in**: on a Mac with macOS 14.2 or later, `rtx-capture start --app-audio off --follow --screens-every 5s` takes its screenshots of whichever window is in front, also one you open during the recording, with no limit on how many.
+
+  Nobody chooses the windows one by one, so name the programs that must never be seen, such as a password manager, with `--leave-out` and their bundle id. You can add one while recording with `rtx-capture set --leave-out`. Pause before you show anything else that must not be recorded: private browser windows and passwords in an ordinary window are pictured like everything else.
 
 - **Local apps can find RealTimeX's speech and video tools**: a local app that turns speech into text, or saves a recording as a video, had to guess where the tools are. The next time it starts, it gets the same paths as an agent: `RTX_STT_BIN` for speech, which its own settings can't change, and `RTX_CAPTURE_FFMPEG` for video, unless its settings name another ffmpeg. A path isn't set when RealTimeX doesn't have that tool on this computer.
 - **RealTimeX tells you when the agent that handles your Needs attention alerts stops working**: if that agent hasn't finished a turn for 30 minutes while problems are still open, you get one notification. You are also told when an agent waits for a permission that no card shows, and when an agent's turn goes 30 minutes without any tool finishing. These alerts, and the existing ones about a stuck turn or an agent account at its usage limit, now also appear as desktop notifications; until now they were only in the list.
