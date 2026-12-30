@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "c12ec6992d2b0807785d200892e481cc63f131d8"
-sourceTime: "2026-12-30T19:22:14.000Z"
+sourceSha: "2c11a697b2998314007f08029205fd9ef3a0c15d"
+sourceTime: "2026-12-30T21:40:09.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -63,6 +63,8 @@ These are the current notes for the next stable release, covering changes since 
 
   The account lists for Claude and Codex are simpler too. The account this computer was already signed in to is shown by its email like the others, not as "System default", and it's left out when it is signed out and not selected. Re-authenticate appears only when it helps: the sign-in ended or ends soon, or usage can't be read.
 
+- **A reply refused while a channel was off is no longer forgotten**: when you turn a channel off while the agent is writing its answer, and then turn it on again, the agent is told that its reply was not sent and can answer. Before, the customer waited until they wrote again. The same applies when the connection was lost for a while.
+- **A briefing counts only messages as user turns**: the briefing an agent gets when it takes over a Claude conversation also counted the results of Claude's tools as user turns. After 2 messages and 3 tools it said "5 user turns", and the new agent looked for messages that nobody wrote. The number now covers only messages from a person, in the thread or in its chats.
 - **Mac calls: one system audio check is enough**: RealTimeX now remembers that the check worked, so a restart, an update, sleep or new headphones no longer keep you from recording a call. After this update, open Meeting Minutes → Settings → Recording and select Check Again one last time. During a call, RealTimeX tells you if nothing of the app has been recorded yet.
 - **Quit, Restart and Update see an agent that is on its first message**: an agent still working on the message that started it was listed as "Idle", and "when agents finish" was not offered or didn't wait for it. It now counts as working, and an automatic restart waits for it too.
 
