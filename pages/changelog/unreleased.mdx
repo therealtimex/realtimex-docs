@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "96df47be5a25cc95ca257db5b25c83c376b824ff"
-sourceTime: "2026-12-30T03:16:52.000Z"
+sourceSha: "26ca9d88cbc06a44ac204504817b279f8c309210"
+sourceTime: "2026-12-30T04:23:13.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -53,6 +53,8 @@ These are the current notes for the next stable release, covering changes since 
 - **Account emails can arrive in your language**: RealTimeX now tells your RealTimeX account which language you use the app in, when you sign up and when you pick another one, so emails about your account can come in it. If you use RealTimeX on more than one computer, the language you picked last counts. Nothing is sent when you use RealTimeX as a guest.
 
 ## Fixed
+
+- **Mac calls: one system audio check is enough**: RealTimeX now remembers that the check worked, so a restart, an update, sleep or new headphones no longer keep you from recording a call. After this update, open Meeting Minutes → Settings → Recording and select Check Again one last time. During a call, RealTimeX tells you if nothing of the app has been recorded yet.
 
 - **Claude conversations continue on another account without a copy**: when you resumed a conversation after changing Claude account, Claude Code asked "This session belongs to another account" and could only go on in a copy. Back on the first account, the work done in the copy was missing. Sessions started in RealTimeX now continue the same conversation on whichever account you use.
 
