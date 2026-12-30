@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "59d24fa8ca7b819e72ea2891fe589b0d55d7f707"
-sourceTime: "2026-12-30T02:15:12.000Z"
+sourceSha: "96df47be5a25cc95ca257db5b25c83c376b824ff"
+sourceTime: "2026-12-30T03:16:52.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -63,6 +63,7 @@ These are the current notes for the next stable release, covering changes since 
 - **Opening a Cloud computer no longer lands on a sign-out page**: opening a RealTimeX Cloud computer in your browser after some time away could show the RealTimeX account sign-out page instead of the app, until you opened the address again. It now opens as the computer's account the first time.
 - **The @ list says when a file search failed**: if RealTimeX couldn't search your files, the list now says so and offers Retry. Before, it said that no files matched, even when the file was there.
 - **Enter sends a message that ends in an unknown @ word**: when the `@` list finds nothing, as in `Please read @/some/path` or `thanks @anna`, Enter now closes the list and sends the message. Before, Enter did nothing. Enter on a match still adds it without sending.
+- **Question cards name the right agent**: when another agent in the chat withdraws or replaces a question, the card now names that agent instead of the one that asked, on the desktop and in the mobile app. A saved answer that is still waiting now says that the next agent to run in the chat gets it.
 - **Calculator and other small windows are no longer missed when you record the window you are working in**: `rtx-capture start --follow` left out windows narrower than 200 points, such as Calculator in its usual size, and took pictures of the window behind them without saying so. Narrow, upright windows are now in the pictures. While a window is in front that is still too small, the recording notes a gap instead of showing another window.
 - **Briefings no longer show two kinds of RealTimeX messages as yours**: when an agent takes over a thread, its briefing now says that RealTimeX wrote a notice about a secret request, or handed over a task in a file, such as a heartbeat task. Before, both were listed as "User".
 - **Agents know a channel is back on and answer the messages they missed**: when an agent's reply was refused because the channel was off, the agent could go on believing that after you turned the channel on, so the customer got no answer. The note about missed messages now says that the channel is on again.
@@ -150,15 +151,20 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Changed
 
+- **Changing Claude account no longer moves running sessions**: in recent development builds, choosing another account, or Spread reaching 90% of a limit, stopped and resumed your running Claude sessions by itself, and messages sent meanwhile could get stuck. Running sessions now stay on their account, as before. To continue one on another account, end it and resume it: the conversation goes on without a copy.
+
+  If a message was still being held when you updated, the chat shows it again with a note that it may not have been sent. Check for a reply before sending it again.
+
 - **Claude sessions start in manual mode instead of auto mode**: Claude Code now starts in auto mode when no permission mode is set, so sessions opened in RealTimeX ran many actions without asking you. They now start in manual mode, which asks first. You can still switch to auto mode with Shift+Tab, and a mode set in your own or the project's Claude settings is kept.
-
-- **Running Claude sessions move when you switch account**: running sessions stayed on their old account, even after you closed and reopened the app, so you had to end and resume each one. Now, when you select another Claude account, they continue the same conversation there. A busy session moves when its turn ends, and messages you send meanwhile go with it. If a session can't start on the new account, it goes back to the old one. Sessions in private workspaces, and sessions you started on a specific account, stay where they are.
-
-  If a session can't continue on either account, RealTimeX tells you which one stopped. Its conversation is saved, and you can resume it from its chat.
-
 - **Your Claude setup applies on every account**: the `CLAUDE.md`, skills, commands, agents, settings, hooks, permissions and MCP servers in your own `.claude` setup now also apply to the Claude accounts you add in RealTimeX. What an account sets itself is kept, and sign-ins are never shared.
-- **Spread uses Claude accounts better**: Spread now prefers the account whose weekly limit resets soonest, so less of it goes unused. It also moves a running session to another account when its own reaches 90% of a limit, before the work is cut off.
+- **Spread uses Claude accounts better**: Spread now prefers the account whose weekly limit resets soonest, so less of it goes unused.
 - **Quit, Restart and Update name your agent sessions by thread**: each session shows its thread's name and whether it is working or idle, with working sessions first, instead of the same "@claude terminal" on every row. The Update dialog no longer lists a working agent twice.
+
+- **A channel's agent always decides when to reply**: Delivery mode, the group Replies setting, Chat output and progress updates are gone from channel settings. The agent reads every message in the chats that are on and chooses when to answer, as it already does by default. A channel that still used the old Platform delivery now works this way too: use the channel's guidance to tell the agent when to answer, or the Message gate to hold messages back.
+
+  Telegram's Voice reply switch is gone as well; it only worked with Platform delivery.
+
+- **A chat with no agent tells you instead of answering on its own**: when neither the chat's thread nor its workspace has an agent, the chat stops answering and Needs attention asks you to choose one. Other chats of the channel keep working.
 - **Fewer repeated tries when an agent can't take the note about missed messages**: after the first hour, RealTimeX tries again once an hour instead of every 10 minutes. The note still goes out with the customer's next message, or a minute after the channel starts, but can otherwise arrive up to an hour after the problem ends.
 - **The RealtimeX Agent is version 1.3.0**: rtx is now built on pi 1.11.0, up from 1.8.0.
 
