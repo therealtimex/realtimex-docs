@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "03ea14d82faea0ec36f3883bd69f4ce69105b658"
-sourceTime: "2026-12-30T13:40:27.000Z"
+sourceSha: "c12ec6992d2b0807785d200892e481cc63f131d8"
+sourceTime: "2026-12-30T19:22:14.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -64,6 +64,7 @@ These are the current notes for the next stable release, covering changes since 
   The account lists for Claude and Codex are simpler too. The account this computer was already signed in to is shown by its email like the others, not as "System default", and it's left out when it is signed out and not selected. Re-authenticate appears only when it helps: the sign-in ended or ends soon, or usage can't be read.
 
 - **Mac calls: one system audio check is enough**: RealTimeX now remembers that the check worked, so a restart, an update, sleep or new headphones no longer keep you from recording a call. After this update, open Meeting Minutes → Settings → Recording and select Check Again one last time. During a call, RealTimeX tells you if nothing of the app has been recorded yet.
+- **Quit, Restart and Update see an agent that is on its first message**: an agent still working on the message that started it was listed as "Idle", and "when agents finish" was not offered or didn't wait for it. It now counts as working, and an automatic restart waits for it too.
 
 - **Claude conversations continue on another account without a copy**: when you resumed a conversation after changing Claude account, Claude Code asked "This session belongs to another account" and could only go on in a copy. Back on the first account, the work done in the copy was missing. Sessions started in RealTimeX now continue the same conversation on whichever account you use.
 
