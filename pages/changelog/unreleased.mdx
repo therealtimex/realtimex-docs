@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "b1ff893da6ac774dd300df2b19123a62b9881d24"
-sourceTime: "2026-12-30T05:07:33.000Z"
+sourceSha: "59095ba61fa61b735e3e0a74ccc2f365a0cc545f"
+sourceTime: "2026-12-30T10:22:07.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -153,6 +153,8 @@ These are the current notes for the next stable release, covering changes since 
 - **A meeting recording that takes long to start and is stopped before it records anything no longer blocks the next ones**: if starting took more than 10 seconds and you pressed Stop before anything was recorded, RealTimeX kept waiting for that recording to end, also after a restart, and couldn't start another one on that computer. It now accepts that end, and a computer that was already blocked recovers by itself.
 
 ## Changed
+
+- **The Workbench icon opens your workbench at once**: the icon in the title bar now opens this chat's workbench, or the only one in the workspace, and a second click puts it away. The list shows only when there is a choice to make. To go to another workbench, use the new Workbenches button at the top of the one you have open.
 
 - **Changing Claude account no longer moves running sessions**: in recent development builds, choosing another account, or Spread reaching 90% of a limit, stopped and resumed your running Claude sessions by itself, and messages sent meanwhile could get stuck. Running sessions now stay on their account, as before. To continue one on another account, end it and resume it: the conversation goes on without a copy.
 
