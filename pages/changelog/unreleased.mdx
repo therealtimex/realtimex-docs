@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "59095ba61fa61b735e3e0a74ccc2f365a0cc545f"
-sourceTime: "2026-12-30T10:22:07.000Z"
+sourceSha: "03ea14d82faea0ec36f3883bd69f4ce69105b658"
+sourceTime: "2026-12-30T13:40:27.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -54,6 +54,14 @@ These are the current notes for the next stable release, covering changes since 
 - **Account emails can arrive in your language**: RealTimeX now tells your RealTimeX account which language you use the app in, when you sign up and when you pick another one, so emails about your account can come in it. If you use RealTimeX on more than one computer, the language you picked last counts. Nothing is sent when you use RealTimeX as a guest.
 
 ## Fixed
+
+- **-dev builds find an update while a newer one is still being built**: when releases came quickly, the app looked only at the newest one. If that one wasn't ready for your computer yet, no update was offered, even when an earlier one was ready. The app now offers the newest release that is ready for your computer.
+
+- **Claude accounts you rarely use keep showing their usage**: an account with no session for about eight hours showed "usage unavailable" until you chatted with it again. RealTimeX now has Claude Code renew that sign-in in the background when it refreshes usage. This sends no message and uses none of your limits, and accounts with a running session are left alone. If a refresh fails, the last reading stays, marked as out of date.
+
+  Each Claude sign-in still ends after about four weeks, and only signing in again renews it. Settings and the usage bar now tell you up to seven days before, and show "Needs sign-in" once it has ended.
+
+  The account lists for Claude and Codex are simpler too. The account this computer was already signed in to is shown by its email like the others, not as "System default", and it's left out when it is signed out and not selected. Re-authenticate appears only when it helps: the sign-in ended or ends soon, or usage can't be read.
 
 - **Mac calls: one system audio check is enough**: RealTimeX now remembers that the check worked, so a restart, an update, sleep or new headphones no longer keep you from recording a call. After this update, open Meeting Minutes → Settings → Recording and select Check Again one last time. During a call, RealTimeX tells you if nothing of the app has been recorded yet.
 
@@ -160,6 +168,7 @@ These are the current notes for the next stable release, covering changes since 
 
   If a message was still being held when you updated, the chat shows it again with a note that it may not have been sent. Check for a reply before sending it again.
 
+- **Sending a message no longer covers what you have open in the side panel**: a workbench, file or other panel you have in front stays there when you send, and the agent's terminal waits in a tab behind it. If you fold or close a chat's terminal, it stays away in that chat until you open it again. In an empty side panel, the terminal still opens when you send.
 - **Claude sessions start in manual mode instead of auto mode**: Claude Code now starts in auto mode when no permission mode is set, so sessions opened in RealTimeX ran many actions without asking you. They now start in manual mode, which asks first. You can still switch to auto mode with Shift+Tab, and a mode set in your own or the project's Claude settings is kept.
 - **Your Claude setup applies on every account**: the `CLAUDE.md`, skills, commands, agents, settings, hooks, permissions and MCP servers in your own `.claude` setup now also apply to the Claude accounts you add in RealTimeX. What an account sets itself is kept, and sign-ins are never shared.
 - **Spread uses Claude accounts better**: Spread now prefers the account whose weekly limit resets soonest, so less of it goes unused.
