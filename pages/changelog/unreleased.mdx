@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.497"
-sourceSha: "8edbea837fb0501b0bf56370b9f1ee355e92b4ce"
-sourceTime: "2026-12-31T16:02:22.000Z"
+sourceSha: "07f87758beade895ad336ea070c587c2b7117bd2"
+sourceTime: "2026-12-31T19:18:14.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -22,6 +22,7 @@ These are the current notes for the next stable release, covering changes since 
 
 - **Long messages reach Devin**: a long message to a running Devin chat stayed in its input box and was never sent, and now and then a short one did, too. Messages to Devin are now marked as one paste, as for Claude Code and Codex, so long ones are sent, too.
 - **A meeting's text keeps up with the speech on Windows**: RealTimeX pauses transcription while the processor is busy, but on Windows it often didn't notice that the processor was free again. The text could fall more than a minute behind.
+- **Loop roles get a command that runs**: a loop's handoff told the receiving agent to read its role procedure with a command its terminal didn't have, and some agents stopped there until a person wrote to them. The handoff, the role guide (`LOOP_ROLE.md`) and the message that closes a loop now give the full command. Role guides already in a workspace get the new line the next time they are deployed.
 - **The end of a long meeting recording is no longer missing from its transcript**: when the transcription is still behind as you stop, RealTimeX finishes it first and shows that it is transcribing. You can use other chats or record the next meeting meanwhile. If a part can't be transcribed, the meeting says so and keeps the recording.
 - **A noise no longer silences the rest of a meeting's transcript**: after a pause or a noise, the speech model could answer every later part of a recording with "[BLANK_AUDIO]" although people were talking. RealTimeX now transcribes each part on its own.
 
