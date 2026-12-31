@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "0623aa628cea2a92b35d95eaff5385088e23a929"
-sourceTime: "2026-12-30T22:21:10.000Z"
+sourceSha: "9e70aab4c9f453afbff4afc59d71cf91d2a10441"
+sourceTime: "2026-12-31T00:01:39.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -57,12 +57,17 @@ These are the current notes for the next stable release, covering changes since 
 ## Fixed
 
 - **-dev builds find an update while a newer one is still being built**: when releases came quickly, the app looked only at the newest one. If that one wasn't ready for your computer yet, no update was offered, even when an earlier one was ready. The app now offers the newest release that is ready for your computer.
+- **The notice over your unsent answer names the right agent**: when another agent withdraws or replaces a question while you type your answer, the notice above the message box now names that agent. Before, it named the agent that had asked.
 
 - **Claude accounts you rarely use keep showing their usage**: an account with no session for about eight hours showed "usage unavailable" until you chatted with it again. RealTimeX now has Claude Code renew that sign-in in the background when it refreshes usage. This sends no message and uses none of your limits, and accounts with a running session are left alone. If a refresh fails, the last reading stays, marked as out of date.
 
   Each Claude sign-in still ends after about four weeks, and only signing in again renews it. Settings and the usage bar now tell you up to seven days before, and show "Needs sign-in" once it has ended.
 
   The account lists for Claude and Codex are simpler too. The account this computer was already signed in to is shown by its email like the others, not as "System default", and it's left out when it is signed out and not selected. Re-authenticate appears only when it helps: the sign-in ended or ends soon, or usage can't be read.
+
+- **The saved audio of a meeting has the whole meeting**: for a meeting longer than 10 minutes, the saved audio had only about the last 10 minutes, in the wrong order. Now it has everything, however long the meeting is. With "Realtime processing" off, the text also covers the whole meeting.
+
+  Audio that is missing from earlier meetings can't be brought back.
 
 - **A reply refused while a channel was off is no longer forgotten**: when you turn a channel off while the agent is writing its answer, and then turn it on again, the agent is told that its reply was not sent and can answer. Before, the customer waited until they wrote again. The same applies when the connection was lost for a while.
 - **A briefing counts only messages as user turns**: the briefing an agent gets when it takes over a Claude conversation also counted the results of Claude's tools as user turns. After 2 messages and 3 tools it said "5 user turns", and the new agent looked for messages that nobody wrote. The number now covers only messages from a person, in the thread or in its chats.
