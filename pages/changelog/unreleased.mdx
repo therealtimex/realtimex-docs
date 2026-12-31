@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "75f2fe6e146271bc1f11c8eaa14150143000b270"
-sourceTime: "2026-12-31T00:23:44.000Z"
+sourceSha: "7223303845f8aedbbe0d36bca3f3a043bb1a6b67"
+sourceTime: "2026-12-31T02:07:41.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -73,6 +73,7 @@ These are the current notes for the next stable release, covering changes since 
 - **A briefing counts only messages as user turns**: the briefing an agent gets when it takes over a Claude conversation also counted the results of Claude's tools as user turns. After 2 messages and 3 tools it said "5 user turns", and the new agent looked for messages that nobody wrote. The number now covers only messages from a person, in the thread or in its chats.
 - **Mac calls: one system audio check is enough**: RealTimeX now remembers that the check worked, so a restart, an update, sleep or new headphones no longer keep you from recording a call. After this update, open Meeting Minutes → Settings → Recording and select Check Again one last time. During a call, RealTimeX tells you if nothing of the app has been recorded yet.
 - **Quit, Restart and Update see an agent that is on its first message**: an agent still working on the message that started it was listed as "Idle", and "when agents finish" was not offered or didn't wait for it. It now counts as working, and an automatic restart waits for it too.
+- **Deleting a workspace also deletes the pages of its workbenches**: the app's stored pages used to stay on disk until a later start of the app. The copies in the workspace's own folder stay there with the rest of that folder.
 
 - **Claude conversations continue on another account without a copy**: when you resumed a conversation after changing Claude account, Claude Code asked "This session belongs to another account" and could only go on in a copy. Back on the first account, the work done in the copy was missing. Sessions started in RealTimeX now continue the same conversation on whichever account you use.
 
