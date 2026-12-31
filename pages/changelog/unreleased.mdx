@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "9e70aab4c9f453afbff4afc59d71cf91d2a10441"
-sourceTime: "2026-12-31T00:01:39.000Z"
+sourceSha: "75f2fe6e146271bc1f11c8eaa14150143000b270"
+sourceTime: "2026-12-31T00:23:44.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -103,6 +103,7 @@ These are the current notes for the next stable release, covering changes since 
 - **An agent reading older chat messages no longer skips one that was saved late**: when a chat's history was too long for one page, a message that was sent early but saved later, for example one that arrived while the channel was off, could be missing from every page.
 - **`rtx-capture` can be stopped while macOS asks about system audio**: on some versions of macOS, the first recording of an app froze until the question was answered. With `--app-audio when-heard`, the microphone was recorded for that long, even after `rtx-capture stop`. Now the recording says that it is waiting for your permission, lists the app's missing sound, and stops at once.
 - **On Windows, `rtx-capture` finds an app that another app opened**: if you opened Zoom from a meeting link in Chrome, `rtx-capture targets apps` listed its sound as Chrome's, `start --app zoom.exe` said that no process matches, and a recording of Chrome had no sound from Zoom. Zoom is now listed and recorded under its own name.
+- **Chats in a client-isolated workspace continue after their agent has ended**: a message to a chat whose terminal agent had ended, for example after a restart of RealTimeX, wasn't sent, and the agent didn't start. It now resumes with its conversation.
 - **A message no longer cancels what Devin is asking your permission for**: if you, a channel or another agent sent Devin a message while it was waiting for your approval, Devin dropped the request and the command never ran. The message now waits until you have answered, as it does for Claude Code and Codex. If you interrupt Devin instead, waiting messages are sent within about 30 seconds.
 - **Each Gemini, Grok and Codex command asks for your permission by itself**: when Gemini or Grok asked to run the same command twice, both requests shared one card. If you denied it, the second one could be allowed without asking you. Approving a Gemini card could also allow another command that was waiting at that moment, and RealTimeX could approve a Gemini prompt in the terminal before you had answered. When Codex asked to run the same command twice at once, one answer applied to both. When one of them ran the same command again right after you approved it, no card appeared and it kept waiting. Every request now has its own card and needs its own answer.
 - **A terminal agent that is waiting for your permission is no longer forgotten when RealTimeX restarts**: an agent that asked for permission shortly before a restart or an update could wait for days, with no card and nothing to answer. RealTimeX now shows the request again after the restart, for Claude Code, Codex and Devin. Devin's replies after a restart reach the chat again. Copilot, Gemini, Grok, Qwen, Cursor and Antigravity sessions are now closed and resumed at a restart, so what they were doing at that moment is interrupted, but you can still see and answer them.
