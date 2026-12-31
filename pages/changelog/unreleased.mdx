@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "7223303845f8aedbbe0d36bca3f3a043bb1a6b67"
-sourceTime: "2026-12-31T02:07:41.000Z"
+sourceSha: "a337554a2f2f750c7040d777efd0642d8ece55c3"
+sourceTime: "2026-12-31T03:12:33.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -56,6 +56,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **The Companion says what rtx needs when it can't start**: if you are signed out, it says so and keeps your question in the box, instead of saying the question may have been sent. When your compute credits run out, chats with rtx say that in plain words.
 - **-dev builds find an update while a newer one is still being built**: when releases came quickly, the app looked only at the newest one. If that one wasn't ready for your computer yet, no update was offered, even when an earlier one was ready. The app now offers the newest release that is ready for your computer.
 - **The notice over your unsent answer names the right agent**: when another agent withdraws or replaces a question while you type your answer, the notice above the message box now names that agent. Before, it named the agent that had asked.
 
@@ -64,6 +65,8 @@ These are the current notes for the next stable release, covering changes since 
   Each Claude sign-in still ends after about four weeks, and only signing in again renews it. Settings and the usage bar now tell you up to seven days before, and show "Needs sign-in" once it has ended.
 
   The account lists for Claude and Codex are simpler too. The account this computer was already signed in to is shown by its email like the others, not as "System default", and it's left out when it is signed out and not selected. Re-authenticate appears only when it helps: the sign-in ended or ends soon, or usage can't be read.
+
+- **A meeting keeps its audio when RealTimeX closes unexpectedly while recording**: the next time you open the app and are signed in, the audio recorded so far is added to its meeting by itself.
 
 - **The saved audio of a meeting has the whole meeting**: for a meeting longer than 10 minutes, the saved audio had only about the last 10 minutes, in the wrong order. Now it has everything, however long the meeting is. With "Realtime processing" off, the text also covers the whole meeting.
 
@@ -172,6 +175,10 @@ These are the current notes for the next stable release, covering changes since 
 - **A meeting recording that takes long to start and is stopped before it records anything no longer blocks the next ones**: if starting took more than 10 seconds and you pressed Stop before anything was recorded, RealTimeX kept waiting for that recording to end, also after a restart, and couldn't start another one on that computer. It now accepts that end, and a computer that was already blocked recovers by itself.
 
 ## Changed
+
+- **Every new workspace starts with rtx, the built-in agent**: a new workspace can answer at once, without setting up another agent first. The New Workspace window has rtx selected, and you can pick another agent or none. The Ambient Agent workspace gets rtx too if it had no default agent, so the Companion can answer. A default agent you already set stays as it is.
+
+  rtx now also works in client-isolated workspaces.
 
 - **The Workbench icon opens your workbench at once**: the icon in the title bar now opens this chat's workbench, or the only one in the workspace, and a second click puts it away. The list shows only when there is a choice to make. To go to another workbench, use the new Workbenches button at the top of the one you have open.
 
