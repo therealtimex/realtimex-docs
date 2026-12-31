@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "e0c1454aabbe2d668606d97861b3b83d1f35b65b"
-sourceTime: "2026-12-31T04:33:01.000Z"
+sourceSha: "6d9fd3a4e2f28a36052d78f3d6f091d213e2fc4b"
+sourceTime: "2026-12-31T07:39:43.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -60,6 +60,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **Whisper speech-to-text models download again in the desktop app**: in **Settings → Voice & Speech → Speech to Text**, downloading a Whisper model that runs in the app's window, such as Whisper Small, failed with "no available backend found". It now downloads and loads. On a computer without a usable graphics card, it runs on the processor instead of failing.
 - **The Companion says what rtx needs when it can't start**: if you are signed out, it says so and keeps your question in the box, instead of saying the question may have been sent. When your compute credits run out, chats with rtx say that in plain words.
 - **-dev builds find an update while a newer one is still being built**: when releases came quickly, the app looked only at the newest one. If that one wasn't ready for your computer yet, no update was offered, even when an earlier one was ready. The app now offers the newest release that is ready for your computer.
 - **The notice over your unsent answer names the right agent**: when another agent withdraws or replaces a question while you type your answer, the notice above the message box now names that agent. Before, it named the agent that had asked.
