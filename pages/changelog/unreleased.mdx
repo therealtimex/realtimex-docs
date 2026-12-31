@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.421"
-sourceSha: "a337554a2f2f750c7040d777efd0642d8ece55c3"
-sourceTime: "2026-12-31T03:12:33.000Z"
+sourceSha: "e0c1454aabbe2d668606d97861b3b83d1f35b65b"
+sourceTime: "2026-12-31T04:33:01.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -23,6 +23,10 @@ These are the current notes for the next stable release, covering changes since 
 - **Record the window you are working in**: on a Mac with macOS 14.2 or later, `rtx-capture start --app-audio off --follow --screens-every 5s` takes its screenshots of whichever window is in front, also one you open during the recording, with no limit on how many.
 
   Nobody chooses the windows one by one, so name the programs that must never be seen, such as a password manager, with `--leave-out` and their bundle id. You can add one while recording with `rtx-capture set --leave-out`. Pause before you show anything else that must not be recorded: private browser windows and passwords in an ordinary window are pictured like everything else.
+
+- **Record the window you are working in, now on Windows too**: `rtx-capture start --app-audio off --follow --screens-every 5s` takes its screenshots of whichever window is in front, also one you open during the recording, with its dialogs and menus.
+
+  Name the programs that must never be seen, such as a password manager, with `--leave-out` and the name of their file, for example `keepass.exe`. Programs that run as administrator, password prompts and most of Windows' own tools are never in the screenshots; the recording notes a gap instead. Pause before you show anything else that must not be recorded: private browser windows and passwords in an ordinary window are pictured like everything else.
 
 - **Workbenches: a live page for you and your agents**: an agent can now build a page for a piece of work, such as a list of decisions, a joint test run or a dashboard, and open it beside the chat. You and the agents work on the same page: what one changes, the others see at once. What you press on it reaches the agent as your own message, and a line under the page says whether it arrived.
 
