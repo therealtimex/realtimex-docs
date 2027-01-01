@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.497"
-sourceSha: "0680fd06cb4958da23c7ec2f95fd6e0eeaeb3fc3"
-sourceTime: "2027-01-01T23:02:18.000Z"
+sourceSha: "04c5a24627fb3f771000c3ea040cf39cd6080bcd"
+sourceTime: "2027-01-01T23:36:17.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -21,6 +21,7 @@ These are the current notes for the next stable release, covering changes since 
 ## Fixed
 
 - **A terminal opened as a tab stays in front**: on a workspace's own page, "Open in terminal tab" showed the terminal for a moment and then went back to the chat. It now stays in front. And with a terminal's tab in front, a click on a chat in the sidebar now shows that chat.
+- **Turning a WhatsApp channel off and on while it connects no longer takes 30 seconds**: the next start used to wait about 30 seconds for the old connection attempt to end, and the channel took in no messages until then. The old attempt now ends within a few seconds of turning the channel off.
 - **Long messages reach Devin**: a long message to a running Devin chat stayed in its input box and was never sent, and now and then a short one did, too. Messages to Devin are now marked as one paste, as for Claude Code and Codex, so long ones are sent, too.
 - **A meeting's text keeps up with the speech on Windows**: RealTimeX pauses transcription while the processor is busy, but on Windows it often didn't notice that the processor was free again. The text could fall more than a minute behind.
 - **Whisper dictation works after a download on a computer without a graphics card**: after a browser Whisper model was downloaded in **Settings → Voice & Speech → Speech to Text**, dictation and **Test Model** could fail with "std::bad_alloc" until the app was restarted. Settings no longer loads models to download or check them, and the app keeps one model in memory at a time. If a model still doesn't fit, a message now says to choose a smaller one, and that works without a restart.
