@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.497"
-sourceSha: "104fde40176e9644803bb58479ca3a137dc42a69"
-sourceTime: "2027-01-01T00:37:12.000Z"
+sourceSha: "bbd15cdcb47aefed8342e65ba479f3461fd4117b"
+sourceTime: "2027-01-01T05:51:34.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -22,6 +22,7 @@ These are the current notes for the next stable release, covering changes since 
 
 - **Long messages reach Devin**: a long message to a running Devin chat stayed in its input box and was never sent, and now and then a short one did, too. Messages to Devin are now marked as one paste, as for Claude Code and Codex, so long ones are sent, too.
 - **A meeting's text keeps up with the speech on Windows**: RealTimeX pauses transcription while the processor is busy, but on Windows it often didn't notice that the processor was free again. The text could fall more than a minute behind.
+- **Test Model works again for Whisper models that run in the app's window**: in **Settings → Voice & Speech → Speech to Text** and in **Settings → Transcription**, testing a model such as Whisper Small always answered "No speech detected", even for clear speech. It now shows what you said. If a transcription fails, the test shows the error instead.
 - **A Take over without a message is no longer counted as something you wrote**: when an agent took over a conversation that itself began with Take over and no message, its briefing said you had written one message more than you had.
 - **A Codex conversation resumed with a message counts as working**: while Codex worked on that message, the app could read it as idle, so Quit, Restart and Update might not wait for it. It now counts as working from the start of that message until its end.
 - **Loop roles get a command that runs**: a loop's handoff told the receiving agent to read its role procedure with a command its terminal didn't have, and some agents stopped there until a person wrote to them. The handoff, the role guide (`LOOP_ROLE.md`) and the message that closes a loop now give the full command. Role guides already in a workspace get the new line the next time they are deployed.
