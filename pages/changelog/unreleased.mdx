@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.497"
-sourceSha: "bf89f27eb1c8e256e848fdc35ac6d5be087c6a20"
-sourceTime: "2027-01-01T08:18:32.000Z"
+sourceSha: "70903b68d2a3338dc925a7d747cc8fe5764990e6"
+sourceTime: "2027-01-01T10:15:27.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -24,7 +24,12 @@ These are the current notes for the next stable release, covering changes since 
 - **A meeting's text keeps up with the speech on Windows**: RealTimeX pauses transcription while the processor is busy, but on Windows it often didn't notice that the processor was free again. The text could fall more than a minute behind.
 - **Test Model works again for Whisper models that run in the app's window**: in **Settings → Voice & Speech → Speech to Text** and in **Settings → Transcription**, testing a model such as Whisper Small always answered "No speech detected", even for clear speech. It now shows what you said. If a transcription fails, the test shows the error instead.
 - **A Take over without a message is no longer counted as something you wrote**: when an agent took over a conversation that itself began with Take over and no message, its briefing said you had written one message more than you had.
+- **A channel turned on twice no longer runs while marked as off**: when a second Turn on arrived while a channel was still connecting, or right after a Turn off, the channel took in messages but was marked as off. Agents' replies were refused, and the channel didn't start with the app. It now stays on.
 - **A Codex conversation resumed with a message counts as working**: while Codex worked on that message, the app could read it as idle, so Quit, Restart and Update might not wait for it. It now counts as working from the start of that message until its end.
+- **The Companion uses a changed agent or model right away**: when you choose another agent or model for the Companion while its terminal is open, your next question starts the new one with a briefing of the conversation so far. Before, questions kept going to the old one until you restarted the app. If the old one is still working, it finishes first.
+- **Sending a message no longer takes you to the terminal's tab**: after you opened a chat's terminal as a tab, every message moved you to that tab. Now you stay in the chat, and the terminal opens in the side panel if it is empty.
+- **The agent's terminal opens beside the workspace's own page**: when you send a message from a workspace's page without picking a chat first, the terminal now opens in an empty side panel and its button shows in the title bar, as in any other chat.
+- **Agents can save a memory topic under a name they choose**: `write-memory --topic <name> --expected-hash null` now creates the topic. Before, the command was refused with a hint that no command could follow. A topic that already exists is still never overwritten without its current hash.
 - **Loop roles get a command that runs**: a loop's handoff told the receiving agent to read its role procedure with a command its terminal didn't have, and some agents stopped there until a person wrote to them. The handoff, the role guide (`LOOP_ROLE.md`) and the message that closes a loop now give the full command. Role guides already in a workspace get the new line the next time they are deployed.
 - **RealTimeX starts again after a database update was cut off**: if RealTimeX was closed by force or the computer lost power while it updated its database, it could never start again on that account. It now finishes the update at the next start and keeps your data. If you are locked out because of this, installing this version lets you back in.
 - **A long database update is no longer interrupted**: on a slow disk, RealTimeX could restart its server in the middle of updating an account's data, so signing in or switching accounts could fail several times. It now waits until the update is done, also when you reopen its window meanwhile. A long account switch also no longer crashes the server.
@@ -32,6 +37,7 @@ These are the current notes for the next stable release, covering changes since 
 - **The end of a long meeting recording is no longer missing from its transcript**: when the transcription is still behind as you stop, RealTimeX finishes it first and shows that it is transcribing. You can use other chats or record the next meeting meanwhile. If a part can't be transcribed, the meeting says so and keeps the recording.
 - **A noise no longer silences the rest of a meeting's transcript**: after a pause or a noise, the speech model could answer every later part of a recording with "[BLANK_AUDIO]" although people were talking. RealTimeX now transcribes each part on its own.
 - **A recording on Windows goes on with your microphone when it comes back**: if the microphone is unplugged, or a changed sound setting stops it, `rtx-capture` records the same one again as soon as it is there. Before, the rest of the recording had no microphone sound. Another microphone never takes its place.
+- **RealTimeX opens again when its local storage is full**: after months of use, saved terminal sessions could fill the app's local storage. The app then stayed on its loading screen after a sign-in, and the agent list could stay empty. RealTimeX now clears the oldest ended sessions from that storage on its own and keeps the ones that are running or still have work to deliver. If a sign-in still can't be saved, you return to the sign-in page instead of waiting forever.
 
 ## Changed
 
