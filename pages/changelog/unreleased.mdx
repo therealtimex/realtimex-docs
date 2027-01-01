@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.497"
-sourceSha: "70903b68d2a3338dc925a7d747cc8fe5764990e6"
-sourceTime: "2027-01-01T10:15:27.000Z"
+sourceSha: "977c523e9d2c805123a040241baa35e1da22b05f"
+sourceTime: "2027-01-01T12:19:51.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -22,9 +22,11 @@ These are the current notes for the next stable release, covering changes since 
 
 - **Long messages reach Devin**: a long message to a running Devin chat stayed in its input box and was never sent, and now and then a short one did, too. Messages to Devin are now marked as one paste, as for Claude Code and Codex, so long ones are sent, too.
 - **A meeting's text keeps up with the speech on Windows**: RealTimeX pauses transcription while the processor is busy, but on Windows it often didn't notice that the processor was free again. The text could fall more than a minute behind.
+- **Whisper dictation works after a download on a computer without a graphics card**: after a browser Whisper model was downloaded in **Settings → Voice & Speech → Speech to Text**, dictation and **Test Model** could fail with "std::bad_alloc" until the app was restarted. Settings no longer loads models to download or check them, and the app keeps one model in memory at a time. If a model still doesn't fit, a message now says to choose a smaller one, and that works without a restart.
 - **Test Model works again for Whisper models that run in the app's window**: in **Settings → Voice & Speech → Speech to Text** and in **Settings → Transcription**, testing a model such as Whisper Small always answered "No speech detected", even for clear speech. It now shows what you said. If a transcription fails, the test shows the error instead.
 - **A Take over without a message is no longer counted as something you wrote**: when an agent took over a conversation that itself began with Take over and no message, its briefing said you had written one message more than you had.
 - **A channel turned on twice no longer runs while marked as off**: when a second Turn on arrived while a channel was still connecting, or right after a Turn off, the channel took in messages but was marked as off. Agents' replies were refused, and the channel didn't start with the app. It now stays on.
+- **The app name no longer covers the title bar's buttons**: in a narrow window the name lay over the bell, the agent's status or the "Restart when agents finish" button. Now it moves aside, and is cut short when there is no room left. If that is still not enough, the text of "Restart when agents finish" and then of "Restart to update" is cut short too.
 - **A Codex conversation resumed with a message counts as working**: while Codex worked on that message, the app could read it as idle, so Quit, Restart and Update might not wait for it. It now counts as working from the start of that message until its end.
 - **The Companion uses a changed agent or model right away**: when you choose another agent or model for the Companion while its terminal is open, your next question starts the new one with a briefing of the conversation so far. Before, questions kept going to the old one until you restarted the app. If the old one is still working, it finishes first.
 - **Sending a message no longer takes you to the terminal's tab**: after you opened a chat's terminal as a tab, every message moved you to that tab. Now you stay in the chat, and the terminal opens in the side panel if it is empty.
