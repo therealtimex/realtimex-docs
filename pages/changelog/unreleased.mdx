@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.497"
-sourceSha: "aaa55e91f393edc9b8edfa66a893041d646200bc"
-sourceTime: "2027-01-01T18:35:08.000Z"
+sourceSha: "979895ece2d1d6d5c2c5189ee921d762bff18824"
+sourceTime: "2027-01-01T21:35:24.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -45,3 +45,4 @@ These are the current notes for the next stable release, covering changes since 
 ## Changed
 
 - **A meeting recording uses the speech model it shows**: the list of models has only the ones that keep up on your computer, and RealTimeX records with the one you see, or tells you what to download. The settings for processor threads and real-time processing are gone. In Settings, the 8-bit versions of a model now say so in their name.
+- **Meeting recordings finish their transcript even after you close the app**: with the new recorder, a transcript that isn't done when a recording stops now goes on the next time RealTimeX opens, for up to 30 days. A part that was cut off is transcribed again. If the speech model is missing, the recording waits for it and goes on when it is back: the meeting says which model it needs and takes you to it in Transcription settings. This is in development builds first.
