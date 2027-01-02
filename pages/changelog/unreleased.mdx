@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.497"
-sourceSha: "73554ea9bb46793680e592e60b2471d9277b22b6"
-sourceTime: "2027-01-02T07:59:21.000Z"
+sourceSha: "8055c98b298979a3321d593433871416d06cc5c1"
+sourceTime: "2027-01-02T08:20:09.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -20,6 +20,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **In `-dev` builds, meeting recordings get their text again**. Since `1.2.517-dev`, a recording started by hand kept its sound, but the meeting said "Couldn't transcribe the recording".
 - **In `-dev` builds, a meeting recording that waited for its speech model is complete as soon as its last words are transcribed**. It could take up to 30 seconds longer after a long wait.
 - **An agent's first note about a person is saved when it says there is no note yet**: `write-memory --person` with `--expected-hash null` now creates a `shared` or `dm` note that doesn't exist. Before, the command was refused with "These notes changed". A note that already exists is still replaced only with its current hash.
 - **The Companion says why an agent couldn't start**: with a model that rtx can't run, the Companion said that your question may have been sent, although nothing had started. It now says that the question wasn't sent and gives the reason, for example that you should choose another model. When it can't be sure, it still says that the question may have been sent.
@@ -56,6 +57,7 @@ These are the current notes for the next stable release, covering changes since 
 
 - **Mac calls: no check before recording**: RealTimeX records a call as soon as you choose, and there is no sound test any more. If it hears nothing from the call app, it tells you during the call. Turn on system audio, and the same recording picks up the sound.
 - **rtx keeps long conversations going for longer**: when a command prints a lot, rtx now gives the model the start and the end of the output instead of up to 50 KB of its end, so one large output no longer fills much of the conversation. The agent can still open the full output, which is kept privately on your computer for 7 days.
+- **A recording of an app is transcribed by a separate speech program on Intel Macs and Linux, in -dev builds**: if that program fails, RealTimeX itself keeps running. The speech model stays the one you see. If the program can't run on your computer, the recording uses the speech engine inside RealTimeX, as before.
 - **In `-dev` builds, a meeting recording says in one line what it records**: choose the app your meeting is in, all sound, or on a Mac only your microphone. The app that is in a meeting is chosen for you. With an app, the recording has that app and your microphone, now also on Windows and Linux, and the transcript shows who spoke as You and Others, live and after Stop. Play the recording or save its audio right after Stop. It ends when the app closes, and RealTimeX tells you with **Record Again**. Choosing a screen or a window is gone: all sound includes it.
 - **A meeting recording uses the speech model it shows**: the list of models has only the ones that keep up on your computer, and RealTimeX records with the one you see, or tells you what to download. The settings for processor threads and real-time processing are gone. In Settings, the 8-bit versions of a model now say so in their name.
 - **Meeting recordings finish their transcript even after you close the app**: with the new recorder, a transcript that isn't done when a recording stops now goes on the next time RealTimeX opens, for up to 30 days. A part that was cut off is transcribed again. If the speech model is missing, the recording waits for it and goes on when it is back: the meeting says which model it needs and takes you to it in Transcription settings. This is in development builds first.
