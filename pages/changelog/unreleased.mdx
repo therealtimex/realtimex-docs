@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.497"
-sourceSha: "e6b1f519799867c819b4d1a7f1de8e064c4271ac"
-sourceTime: "2027-01-02T12:49:17.000Z"
+sourceSha: "25675a74115e91c609250f66a5c24aa9d9a119bd"
+sourceTime: "2027-01-02T15:42:32.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -21,6 +21,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **Linux: the window keeps its size when you reopen it from the top bar**: on Ubuntu with Wayland, a maximized window that was closed to the top bar could shrink to a tiny scrap after you reopened it and went to another window.
 - **The app window uses less memory when many agents are running**: RealTimeX kept extra copies of terminal events, finished tool calls and automatic approvals for as long as the window stayed open. It now lets them go once they've been used.
 - **In `-dev` builds, meeting recordings get their text again**. Since `1.2.517-dev`, a recording started by hand kept its sound, but the meeting said "Couldn't transcribe the recording".
 - **In `-dev` builds, a meeting recording that waited for its speech model is complete as soon as its last words are transcribed**. It could take up to 30 seconds longer after a long wait.
