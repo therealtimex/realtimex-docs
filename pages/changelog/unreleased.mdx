@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.497"
-sourceSha: "25675a74115e91c609250f66a5c24aa9d9a119bd"
-sourceTime: "2027-01-02T15:42:32.000Z"
+sourceSha: "76f74885b6617956a3eb9a301b6e98f87d8e476e"
+sourceTime: "2027-01-02T17:29:08.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -55,6 +55,7 @@ These are the current notes for the next stable release, covering changes since 
 - **A recording on Windows goes on with your microphone when it comes back**: if the microphone is unplugged, or a changed sound setting stops it, `rtx-capture` records the same one again as soon as it is there. Before, the rest of the recording had no microphone sound. Another microphone never takes its place.
 - **Linux: transcription works from the installed packages, and the app starts on a clean system**: the local speech engine was installed so that only the administrator could read it, so nothing was transcribed. The packages now also install the two sound libraries that the app needs.
 - **RealTimeX opens again when its local storage is full**: after months of use, saved terminal sessions could fill the app's local storage. The app then stayed on its loading screen after a sign-in, and the agent list could stay empty. RealTimeX now clears the oldest ended sessions from that storage on its own and keeps the ones that are running or still have work to deliver. If a sign-in still can't be saved, you return to the sign-in page instead of waiting forever.
+- **Finished loops stop their agents**: when a loop finishes, the agents it started are now closed once they are done, including ones that came back after a restart. An agent stays open if you started it yourself, if you wrote to it after the loop finished, if its chat has an open question or approval, if a command is still running, or if another loop still needs it.
 
 ## Changed
 
