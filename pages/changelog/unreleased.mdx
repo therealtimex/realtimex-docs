@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.497"
-sourceSha: "24f4c861ec7169e015d803bfce5f7c936b02a026"
-sourceTime: "2027-01-02T20:22:18.000Z"
+sourceSha: "26a5ea67a2eb59123d1f617c645986656203901a"
+sourceTime: "2027-01-02T20:50:27.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -22,10 +22,13 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **rtx uses the full context of newer Cloud models**: on RealTimeX Cloud, rtx assumed a 128k context window for 18 newer models, such as DeepSeek V4.1 Flash, Kimi K3.2 Flash and Claude Fable 5.2, and compacted long sessions far too early. It now uses each model's own size, up to 1 million tokens, and you can choose a thinking level for most of them.
+- **Meeting Minutes on Windows: recordings start again**: in `-dev` versions since the new speech-to-text path, every recording you started yourself stopped with "RealTimeX couldn't start recording just now".
 - **Linux: the window keeps its size when you reopen it from the top bar**: on Ubuntu with Wayland, a maximized window that was closed to the top bar could shrink to a tiny scrap after you reopened it and went to another window.
 - **The app window uses less memory when many agents are running**: RealTimeX kept extra copies of terminal events, finished tool calls and automatic approvals for as long as the window stayed open. It now lets them go once they've been used.
 - **In `-dev` builds, meeting recordings get their text again**. Since `1.2.517-dev`, a recording started by hand kept its sound, but the meeting said "Couldn't transcribe the recording".
 - **In `-dev` builds, a meeting recording that waited for its speech model is complete as soon as its last words are transcribed**. It could take up to 30 seconds longer after a long wait.
+- **A question card shows while the agent keeps working**: when an agent asked you a question in the chat you had open and went on working, the card with the question and its suggested answers could stay hidden until the agent finished, although the reply box was already set to answer it. The card now shows when the question arrives.
 - **An agent's first note about a person is saved when it says there is no note yet**: `write-memory --person` with `--expected-hash null` now creates a `shared` or `dm` note that doesn't exist. Before, the command was refused with "These notes changed". A note that already exists is still replaced only with its current hash.
 - **The Companion says why an agent couldn't start**: with a model that rtx can't run, the Companion said that your question may have been sent, although nothing had started. It now says that the question wasn't sent and gives the reason, for example that you should choose another model. When it can't be sure, it still says that the question may have been sent.
 - **A terminal opened as a tab stays in front**: on a workspace's own page, "Open in terminal tab" showed the terminal for a moment and then went back to the chat. It now stays in front. And with a terminal's tab in front, a click on a chat in the sidebar now shows that chat.
