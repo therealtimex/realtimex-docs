@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.497"
-sourceSha: "ac6dfe344ab6af883bdc3582d48f02ffa0e3abce"
-sourceTime: "2027-01-02T19:23:35.000Z"
+sourceSha: "da3083b9d9909ebb29d52db8f782c6ffd194b852"
+sourceTime: "2027-01-02T19:50:26.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -61,6 +61,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Changed
 
+- **The app window keeps only recent chats in memory**: the history of your last 8 chats stays loaded, so going back to one shows it at once. An older chat loads again when you open it. Before, the window kept every chat you had opened, and what every agent did in the background, until it slowed down. If the server doesn't answer when you open a chat, the chat now keeps trying instead of showing as empty.
 - **Mac calls: no check before recording**: RealTimeX records a call as soon as you choose, and there is no sound test any more. If it hears nothing from the call app, it tells you during the call. Turn on system audio, and the same recording picks up the sound.
 - **rtx keeps long conversations going for longer**: when a command prints a lot, rtx now gives the model the start and the end of the output instead of up to 50 KB of its end, so one large output no longer fills much of the conversation. The agent can still open the full output, which is kept privately on your computer for 7 days.
 - **A recording of an app is transcribed by a separate speech program on Intel Macs and Linux, in -dev builds**: if that program fails, RealTimeX itself keeps running. The speech model stays the one you see. If the program can't run on your computer, the recording uses the speech engine inside RealTimeX, as before.
