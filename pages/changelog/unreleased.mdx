@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.497"
-sourceSha: "fe1ec5414facc54e671c588549e37b00fc39127f"
-sourceTime: "2027-01-02T18:22:23.000Z"
+sourceSha: "ac6dfe344ab6af883bdc3582d48f02ffa0e3abce"
+sourceTime: "2027-01-02T19:23:35.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -52,6 +52,7 @@ These are the current notes for the next stable release, covering changes since 
 - **On Windows, a recording that stopped because the disk was full now says so**: it used to say that RealTimeX stopped recording unexpectedly.
 - **The end of a long meeting recording is no longer missing from its transcript**: when the transcription is still behind as you stop, RealTimeX finishes it first and shows that it is transcribing. You can use other chats or record the next meeting meanwhile. If a part can't be transcribed, the meeting says so and keeps the recording.
 - **A noise no longer silences the rest of a meeting's transcript**: after a pause or a noise, the speech model could answer every later part of a recording with "[BLANK_AUDIO]" although people were talking. RealTimeX now transcribes each part on its own.
+- **Meeting Minutes: a recording that couldn't start no longer blocks the next one**: if RealTimeX gave up on a start while it was very busy, every later recording could be refused with "Another recording is still active".
 - **A recording on Windows goes on with your microphone when it comes back**: if the microphone is unplugged, or a changed sound setting stops it, `rtx-capture` records the same one again as soon as it is there. Before, the rest of the recording had no microphone sound. Another microphone never takes its place.
 - **Meeting Minutes: the first draft no longer gets lost when RealTimeX is busy**: if the meeting couldn't be updated at the end of a recording, the automatic first draft wasn't written, and earlier minutes weren't marked as out of date.
 - **Linux: transcription works from the installed packages, and the app starts on a clean system**: the local speech engine was installed so that only the administrator could read it, so nothing was transcribed. The packages now also install the two sound libraries that the app needs.
