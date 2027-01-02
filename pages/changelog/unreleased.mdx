@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.497"
-sourceSha: "da3083b9d9909ebb29d52db8f782c6ffd194b852"
-sourceTime: "2027-01-02T19:50:26.000Z"
+sourceSha: "24f4c861ec7169e015d803bfce5f7c936b02a026"
+sourceTime: "2027-01-02T20:22:18.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -16,6 +16,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Added
 
+- **Mute your microphone while an app is recorded**: when you record an app together with your microphone, you can now mute yourself. What you say isn't recorded until you unmute, and the app still is.
 - **Recording bar of local apps on Windows 11**: the small bar with Pause, Resume and Stop for a local app that records your screen and microphone now also works on Windows 11 (x64). RealTimeX's icon in the taskbar has the same buttons, and a red dot while a call or a local app is recorded. Windows keeps the bar out of every screenshot, recording and shared screen.
 - **RealTimeX can record your calls on Linux, in -dev builds for now**: turn on **Notice calls** in the Meeting Minutes settings, under **Recording**. RealTimeX then asks in a notification when it notices a call. Choose **Record** for each call you want to keep: on Linux, no call is recorded by itself. Everyone starts with it off. Calls in RealTimeX Browser or in Flatpak apps aren't noticed. A recording keeps the call's sound and your microphone. To leave your microphone out, choose **No microphone** under **Microphone for calls**. It is saved on this computer until you delete it. To play it or save the audio as a file, ffmpeg has to be installed for now. Transcripts, minutes and screenshots aren't available for calls yet. It needs a 64-bit Intel or AMD computer with PipeWire, which Ubuntu 24.04 and later use. Releases without -dev don't show it yet. Let the people on the call know when you record.
 
