@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.497"
-sourceSha: "fc7fdd330d92ea4f1b5cec60cb4fd9c30ac9d009"
-sourceTime: "2027-01-02T00:13:49.000Z"
+sourceSha: "fd252b4130c1ba873faaf8d853f4754d36229d4f"
+sourceTime: "2027-01-02T02:54:13.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -47,5 +47,6 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Changed
 
+- **Mac calls: no check before recording**: RealTimeX records a call as soon as you choose, and there is no sound test any more. If it hears nothing from the call app, it tells you during the call. Turn on system audio, and the same recording picks up the sound.
 - **A meeting recording uses the speech model it shows**: the list of models has only the ones that keep up on your computer, and RealTimeX records with the one you see, or tells you what to download. The settings for processor threads and real-time processing are gone. In Settings, the 8-bit versions of a model now say so in their name.
 - **Meeting recordings finish their transcript even after you close the app**: with the new recorder, a transcript that isn't done when a recording stops now goes on the next time RealTimeX opens, for up to 30 days. A part that was cut off is transcribed again. If the speech model is missing, the recording waits for it and goes on when it is back: the meeting says which model it needs and takes you to it in Transcription settings. This is in development builds first.
