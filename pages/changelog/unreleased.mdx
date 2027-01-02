@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.497"
-sourceSha: "35bf8d68389c0ec22a7c05a62ac04fb7d1619000"
-sourceTime: "2027-01-02T09:40:23.000Z"
+sourceSha: "e6b1f519799867c819b4d1a7f1de8e064c4271ac"
+sourceTime: "2027-01-02T12:49:17.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -17,6 +17,7 @@ These are the current notes for the next stable release, covering changes since 
 ## Added
 
 - **Recording bar of local apps on Windows 11**: the small bar with Pause, Resume and Stop for a local app that records your screen and microphone now also works on Windows 11 (x64). RealTimeX's icon in the taskbar has the same buttons, and a red dot while a call or a local app is recorded. Windows keeps the bar out of every screenshot, recording and shared screen.
+- **RealTimeX can record your calls on Linux, in -dev builds for now**: turn on **Notice calls** in the Meeting Minutes settings, under **Recording**. RealTimeX then asks in a notification when it notices a call. Choose **Record** for each call you want to keep: on Linux, no call is recorded by itself. Everyone starts with it off. Calls in RealTimeX Browser or in Flatpak apps aren't noticed. A recording keeps the call's sound and your microphone. To leave your microphone out, choose **No microphone** under **Microphone for calls**. It is saved on this computer until you delete it. To play it or save the audio as a file, ffmpeg has to be installed for now. Transcripts, minutes and screenshots aren't available for calls yet. It needs a 64-bit Intel or AMD computer with PipeWire, which Ubuntu 24.04 and later use. Releases without -dev don't show it yet. Let the people on the call know when you record.
 
 ## Fixed
 
@@ -59,6 +60,7 @@ These are the current notes for the next stable release, covering changes since 
 - **Mac calls: no check before recording**: RealTimeX records a call as soon as you choose, and there is no sound test any more. If it hears nothing from the call app, it tells you during the call. Turn on system audio, and the same recording picks up the sound.
 - **rtx keeps long conversations going for longer**: when a command prints a lot, rtx now gives the model the start and the end of the output instead of up to 50 KB of its end, so one large output no longer fills much of the conversation. The agent can still open the full output, which is kept privately on your computer for 7 days.
 - **A recording of an app is transcribed by a separate speech program on Intel Macs and Linux, in -dev builds**: if that program fails, RealTimeX itself keeps running. The speech model stays the one you see. If the program can't run on your computer, the recording uses the speech engine inside RealTimeX, as before.
+- **In `-dev` builds, a meeting recording that stopped because the disk was full says how to get its sound back**: free up space, and the sound appears in the meeting. If RealTimeX can't recover it, the meeting says so. It also says that the disk is full when everything is on that one disk; before, it said that RealTimeX stopped recording unexpectedly. The notice about a recording that ended by itself now stands after its text, where the meeting opens, so it's in view in a long meeting, too.
 - **In `-dev` builds, a meeting recording says in one line what it records**: choose the app your meeting is in, all sound, or on a Mac only your microphone. The app that is in a meeting is chosen for you. With an app, the recording has that app and your microphone, now also on Windows and Linux, and the transcript shows who spoke as You and Others, live and after Stop. Play the recording or save its audio right after Stop. It ends when the app closes, and RealTimeX tells you with **Record Again**. Choosing a screen or a window is gone: all sound includes it.
 - **A meeting recording uses the speech model it shows**: the list of models has only the ones that keep up on your computer, and RealTimeX records with the one you see, or tells you what to download. The settings for processor threads and real-time processing are gone. In Settings, the 8-bit versions of a model now say so in their name.
 - **Meeting recordings finish their transcript even after you close the app**: with the new recorder, a transcript that isn't done when a recording stops now goes on the next time RealTimeX opens, for up to 30 days. A part that was cut off is transcribed again. If the speech model is missing, the recording waits for it and goes on when it is back: the meeting says which model it needs and takes you to it in Transcription settings. This is in development builds first.
