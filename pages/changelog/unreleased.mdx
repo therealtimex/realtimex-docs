@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.497"
-sourceSha: "fd252b4130c1ba873faaf8d853f4754d36229d4f"
-sourceTime: "2027-01-02T02:54:13.000Z"
+sourceSha: "646fe43f3867b9695deff04ccead5849dbd5d916"
+sourceTime: "2027-01-02T04:18:53.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -20,6 +20,8 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **An agent's first note about a person is saved when it says there is no note yet**: `write-memory --person` with `--expected-hash null` now creates a `shared` or `dm` note that doesn't exist. Before, the command was refused with "These notes changed". A note that already exists is still replaced only with its current hash.
+- **The Companion says why an agent couldn't start**: with a model that rtx can't run, the Companion said that your question may have been sent, although nothing had started. It now says that the question wasn't sent and gives the reason, for example that you should choose another model. When it can't be sure, it still says that the question may have been sent.
 - **A terminal opened as a tab stays in front**: on a workspace's own page, "Open in terminal tab" showed the terminal for a moment and then went back to the chat. It now stays in front. And with a terminal's tab in front, a click on a chat in the sidebar now shows that chat.
 - **Turning a WhatsApp channel off and on while it connects no longer takes 30 seconds**: the next start used to wait about 30 seconds for the old connection attempt to end, and the channel took in no messages until then. The old attempt now ends within a few seconds of turning the channel off.
 - **Long messages reach Devin**: a long message to a running Devin chat stayed in its input box and was never sent, and now and then a short one did, too. Messages to Devin are now marked as one paste, as for Claude Code and Codex, so long ones are sent, too.
@@ -36,6 +38,7 @@ These are the current notes for the next stable release, covering changes since 
 - **Sending a message no longer takes you to the terminal's tab**: after you opened a chat's terminal as a tab, every message moved you to that tab. Now you stay in the chat, and the terminal opens in the side panel if it is empty.
 - **The agent's terminal opens beside the workspace's own page**: when you send a message from a workspace's page without picking a chat first, the terminal now opens in an empty side panel and its button shows in the title bar, as in any other chat.
 - **Agents can save a memory topic under a name they choose**: `write-memory --topic NAME --expected-hash null` now creates the topic. Before, the command was refused with a hint that no command could follow. A topic that already exists is still never overwritten without its current hash.
+- **rtx session cards remember their model provider**: **Resume session** on an rtx session card could stop working some time after the session ended, with a message that its model provider wasn't recorded. Cards of sessions you run from this version on keep the provider and the thinking level. A card from before this update can still be refused.
 - **Loop roles get a command that runs**: a loop's handoff told the receiving agent to read its role procedure with a command its terminal didn't have, and some agents stopped there until a person wrote to them. The handoff, the role guide (`LOOP_ROLE.md`) and the message that closes a loop now give the full command. Role guides already in a workspace get the new line the next time they are deployed.
 - **RealTimeX starts again after a database update was cut off**: if RealTimeX was closed by force or the computer lost power while it updated its database, it could never start again on that account. It now finishes the update at the next start and keeps your data. If you are locked out because of this, installing this version lets you back in.
 - **A long database update is no longer interrupted**: on a slow disk, RealTimeX could restart its server in the middle of updating an account's data, so signing in or switching accounts could fail several times. It now waits until the update is done, also when you reopen its window meanwhile. A long account switch also no longer crashes the server.
@@ -48,5 +51,6 @@ These are the current notes for the next stable release, covering changes since 
 ## Changed
 
 - **Mac calls: no check before recording**: RealTimeX records a call as soon as you choose, and there is no sound test any more. If it hears nothing from the call app, it tells you during the call. Turn on system audio, and the same recording picks up the sound.
+- **rtx keeps long conversations going for longer**: when a command prints a lot, rtx now gives the model the start and the end of the output instead of up to 50 KB of its end, so one large output no longer fills much of the conversation. The agent can still open the full output, which is kept privately on your computer for 7 days.
 - **A meeting recording uses the speech model it shows**: the list of models has only the ones that keep up on your computer, and RealTimeX records with the one you see, or tells you what to download. The settings for processor threads and real-time processing are gone. In Settings, the 8-bit versions of a model now say so in their name.
 - **Meeting recordings finish their transcript even after you close the app**: with the new recorder, a transcript that isn't done when a recording stops now goes on the next time RealTimeX opens, for up to 30 days. A part that was cut off is transcribed again. If the speech model is missing, the recording waits for it and goes on when it is back: the meeting says which model it needs and takes you to it in Transcription settings. This is in development builds first.
