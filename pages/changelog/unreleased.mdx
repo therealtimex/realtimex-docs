@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.497"
-sourceSha: "04c5a24627fb3f771000c3ea040cf39cd6080bcd"
-sourceTime: "2027-01-01T23:36:17.000Z"
+sourceSha: "fc7fdd330d92ea4f1b5cec60cb4fd9c30ac9d009"
+sourceTime: "2027-01-02T00:13:49.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -24,6 +24,7 @@ These are the current notes for the next stable release, covering changes since 
 - **Turning a WhatsApp channel off and on while it connects no longer takes 30 seconds**: the next start used to wait about 30 seconds for the old connection attempt to end, and the channel took in no messages until then. The old attempt now ends within a few seconds of turning the channel off.
 - **Long messages reach Devin**: a long message to a running Devin chat stayed in its input box and was never sent, and now and then a short one did, too. Messages to Devin are now marked as one paste, as for Claude Code and Codex, so long ones are sent, too.
 - **A meeting's text keeps up with the speech on Windows**: RealTimeX pauses transcription while the processor is busy, but on Windows it often didn't notice that the processor was free again. The text could fall more than a minute behind.
+- **Enter sends a typed command the picker doesn't know**: typing a command such as `/compact` for an agent opened the command picker with "No commands or skills found", and Enter did nothing until you pressed Escape. Now, when the picker has nothing to offer for what you typed, Enter closes it and sends the text like any other message. When there is a match, Enter still picks it. While the picker loads its list for the first time, Enter doesn't send.
 - **Whisper dictation works after a download on a computer without a graphics card**: after a browser Whisper model was downloaded in **Settings → Voice & Speech → Speech to Text**, dictation and **Test Model** could fail with "std::bad_alloc" until the app was restarted. Settings no longer loads models to download or check them, and the app keeps one model in memory at a time. If a model still doesn't fit, a message now says to choose a smaller one, and that works without a restart.
 - **Test Model works again for Whisper models that run in the app's window**: in **Settings → Voice & Speech → Speech to Text** and in **Settings → Transcription**, testing a model such as Whisper Small always answered "No speech detected", even for clear speech. It now shows what you said. If a transcription fails, the test shows the error instead.
 - **"System audio only" no longer records the microphone with the new recorder**: if you had switched to the new recorder and picked no app, the microphone was recorded and transcribed too. "Microphone only" now records just the microphone.
