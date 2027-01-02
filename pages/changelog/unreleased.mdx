@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.497"
-sourceSha: "dbc720b32dcb94143e918a88059679cf4f8f0a5b"
-sourceTime: "2027-01-02T04:58:18.000Z"
+sourceSha: "f059dcb4430b90e36b775ce6f03d553805bc35d4"
+sourceTime: "2027-01-02T06:43:44.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -20,6 +20,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **In `-dev` builds, a meeting recording that waited for its speech model is complete as soon as its last words are transcribed**. It could take up to 30 seconds longer after a long wait.
 - **An agent's first note about a person is saved when it says there is no note yet**: `write-memory --person` with `--expected-hash null` now creates a `shared` or `dm` note that doesn't exist. Before, the command was refused with "These notes changed". A note that already exists is still replaced only with its current hash.
 - **The Companion says why an agent couldn't start**: with a model that rtx can't run, the Companion said that your question may have been sent, although nothing had started. It now says that the question wasn't sent and gives the reason, for example that you should choose another model. When it can't be sure, it still says that the question may have been sent.
 - **A terminal opened as a tab stays in front**: on a workspace's own page, "Open in terminal tab" showed the terminal for a moment and then went back to the chat. It now stays in front. And with a terminal's tab in front, a click on a chat in the sidebar now shows that chat.
@@ -47,6 +48,7 @@ These are the current notes for the next stable release, covering changes since 
 - **The end of a long meeting recording is no longer missing from its transcript**: when the transcription is still behind as you stop, RealTimeX finishes it first and shows that it is transcribing. You can use other chats or record the next meeting meanwhile. If a part can't be transcribed, the meeting says so and keeps the recording.
 - **A noise no longer silences the rest of a meeting's transcript**: after a pause or a noise, the speech model could answer every later part of a recording with "[BLANK_AUDIO]" although people were talking. RealTimeX now transcribes each part on its own.
 - **A recording on Windows goes on with your microphone when it comes back**: if the microphone is unplugged, or a changed sound setting stops it, `rtx-capture` records the same one again as soon as it is there. Before, the rest of the recording had no microphone sound. Another microphone never takes its place.
+- **Linux: transcription works from the installed packages, and the app starts on a clean system**: the local speech engine was installed so that only the administrator could read it, so nothing was transcribed. The packages now also install the two sound libraries that the app needs.
 - **RealTimeX opens again when its local storage is full**: after months of use, saved terminal sessions could fill the app's local storage. The app then stayed on its loading screen after a sign-in, and the agent list could stay empty. RealTimeX now clears the oldest ended sessions from that storage on its own and keeps the ones that are running or still have work to deliver. If a sign-in still can't be saved, you return to the sign-in page instead of waiting forever.
 
 ## Changed
