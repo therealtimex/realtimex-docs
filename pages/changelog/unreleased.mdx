@@ -2,8 +2,8 @@
 title: "Upcoming changes"
 description: "Current notes for the next stable RealTimeX desktop release"
 since: "1.2.497"
-sourceSha: "80d2619d364f7f71f67a95e0519a11a3c0f7fb79"
-sourceTime: "2027-01-02T09:15:51.000Z"
+sourceSha: "35bf8d68389c0ec22a7c05a62ac04fb7d1619000"
+sourceTime: "2027-01-02T09:40:23.000Z"
 ---
 
 import { Callout } from "nextra/components";
@@ -20,6 +20,7 @@ These are the current notes for the next stable release, covering changes since 
 
 ## Fixed
 
+- **The app window uses less memory when many agents are running**: RealTimeX kept extra copies of terminal events, finished tool calls and automatic approvals for as long as the window stayed open. It now lets them go once they've been used.
 - **In `-dev` builds, meeting recordings get their text again**. Since `1.2.517-dev`, a recording started by hand kept its sound, but the meeting said "Couldn't transcribe the recording".
 - **In `-dev` builds, a meeting recording that waited for its speech model is complete as soon as its last words are transcribed**. It could take up to 30 seconds longer after a long wait.
 - **An agent's first note about a person is saved when it says there is no note yet**: `write-memory --person` with `--expected-hash null` now creates a `shared` or `dm` note that doesn't exist. Before, the command was refused with "These notes changed". A note that already exists is still replaced only with its current hash.
